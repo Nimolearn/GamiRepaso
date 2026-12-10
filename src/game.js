@@ -8,7 +8,7 @@ const PLAYPROF = !IS_PROF && Q.has("jugarprofe");
 const BUILD = "NLB__BUILDID__";
 // Si hay una versión nueva publicada, avisar para recargar (evita versiones viejas en caché)
 setInterval(async () => { if (location.protocol !== "https:") return; try { const t = await fetch(location.pathname + "?nocache=" + Date.now(), { cache: "no-store" }).then(r => r.text()); const m = t.match(/NLB(\d{9,})/); if (m && "NLB" + m[1] !== BUILD && !document.querySelector("#upd")) { document.body.insertAdjacentHTML("beforeend", `<div id="upd" style="position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:70;background:#ffd84a;border:3px solid #22202b;padding:8px 12px;font-family:monospace;box-shadow:4px 4px 0 #22202b">✨ Hay una versión nueva del juego <button class="btn sm" onclick="location.reload()">Actualizar</button></div>`); } } catch (e) {} }, 60000);
-const PROF_PIN = "nimo2026";
+const PROF_PIN = "GAMI";
 const ACCESS_KEY = "UNIRRepasoGAMI";
 let SHEET_URL = Q.get("hoja") || localStorage.getItem("nimolearn_sheet") || window.NIMO_SHEET || "https://script.google.com/macros/s/AKfycbxZBqSYssKaC0p3-kJE_nYAHpH2KI4tcDYpL3_rb8_xMqJIQZAuKnovh-rR9kros-u9/exec";
 const wallLive = [];
@@ -567,17 +567,17 @@ function openChallenge(ch) {
     };
   } else if (ch.type === "caso") {
     const ci = Math.floor(Math.random() * EXAM_CASES.length);
-    openModal(head(ch) + reHint + `<div class="doc"><div class="doct">📝 Caso práctico (tipo examen)</div><p class="case">${esc(EXAM_CASES[ci])}</p></div>
+    openModal(head(ch) + reHint + `<div class="doc"><div class="doct">📝 Situación práctica (tipo examen)</div><p class="case">${esc(EXAM_CASES[ci])}</p></div>
     <p class="mini">Esquema rápido (frases cortas). Aquí practicas la estructura, no el examen.</p>
-    <label class="lab">${esc(EXAM.a)}</label><textarea id="ca" rows="3"></textarea>
+    <label class="lab">${esc(EXAM.a)}</label><textarea id="ca" rows="5"></textarea>
     <label class="lab">${esc(EXAM.b)}</label><textarea id="cb" rows="5"></textarea>
-    <label class="lab">${esc(EXAM.c)}</label><textarea id="cc" rows="3"></textarea>
+    
     <button class="btn" id="send">Entregar al profe</button><div id="fbz"></div>`, "wide");
     $("#send").onclick = () => {
-      const a = $("#ca").value.trim(), b = $("#cb").value.trim(), c = $("#cc").value.trim();
-      if (a.length + b.length + c.length < 60) { $("#fbz").innerHTML = fbBox(false, "Rellena los tres apartados, aunque sea con frases cortas."); return; }
+      const a = $("#ca").value.trim(), b = $("#cb").value.trim(), c = "";
+      if (a.length + b.length + c.length < 60) { $("#fbz").innerHTML = fbBox(false, "Rellena las dos cuestiones, aunque sea con frases cortas."); return; }
       const crit = EXAM.crit;
-      const txt = `CASO: ${EXAM_CASES[ci]}\n a) ${a}\n b) ${b}\n c) ${c}`;
+      const txt = `CASO: ${EXAM_CASES[ci]}\n C1) ${a}\n C2) ${b}`;
       if (!done) finish(ch, true, 1, txt, 60); else sendAnswer(ch, true, 1, txt);
       $("#send").remove();
       $("#fbz").innerHTML = `<div class="fb info">📬 Enviado. Ahora corrígete con los criterios del examen (marca lo que SÍ tienes):</div><div class="self">${crit.map(x => `<label><input type="checkbox"> ${esc(x)}</label>`).join("")}</div><p class="mini">${esc(EXAM.aviso)}</p><button class="btn" id="cont">Terminar ▶</button>`;

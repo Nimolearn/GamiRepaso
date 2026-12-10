@@ -481,29 +481,26 @@ const TOWER = {
   challenges: [] // se rellena en forum.js
 };
 
-// Estructura del caso práctico de examen (PROVISIONAL hasta tener el modelo oficial)
+// Estructura del examen (modelo público): 2 situaciones prácticas de 5 puntos, cada una con 2 cuestiones; 2 caras por situación; libro abierto.
 const EXAM = {
-  a: "a) Análisis y fundamentación · conceptos de los temas ligados al caso",
-  b: "b) Diseño · propuesta gamificada, adaptaciones, instrumentos y feedback",
-  c: "c) Justificación y reflexión · por qué funciona, riesgos y mejoras",
-  crit: ["a) Identifico el problema y las necesidades del caso", "a) Uso conceptos de los temas Y los relaciono con el caso", "b) Contextualizo (etapa, curso, alumnado)", "b) Aplico los principios del DUA", "b) Incluyo adaptaciones concretas (NEE, altas capacidades...)", "b) Mecánicas y dinámicas ligadas a objetivos", "b) Instrumentos coherentes (rúbrica, lista de cotejo, portafolio...)", "b) Feedback y uso de datos para decidir", "c) Justifico y anticipo riesgos con medidas", "Hay coherencia entre a), b) y c)"],
-  aviso: "Recuerda: lo que no se relaciona con el caso suma poco. Ejemplos concretos y coherencia entre apartados."
+  a: "Cuestión 1 · contextualiza (etapa, área, diversidad del aula) y responde con conceptos de los temas",
+  b: "Cuestión 2 · diseña lo que te piden (mecánicas, rúbrica, portafolio...) y justifícalo",
+  crit: ["Contextualizo: etapa, área y diversidad del aula", "Menciono casos concretos de alumnado (NEE, altas capacidades, idioma...)", "Respondo exactamente a lo que pide cada cuestión", "Uso conceptos de los temas y los aplico al caso", "Justifico cada decisión (por qué ayuda a ESTE alumnado)", "Pongo ejemplos concretos", "Si piden un recurso (rúbrica, portafolio), lo diseño completo", "Me ajusto a 2 caras por situación", "Cuido la ortografía y la redacción (restan puntos)", "Hay coherencia entre las dos cuestiones"],
+  aviso: "En el examen: 2 situaciones de 5 puntos, 2 cuestiones cada una, 2 caras por situación y libro abierto. Si te piden crear un recurso, hay que dar su URL pública y una captura. Las faltas de ortografía restan."
 };
 
-// Banco de casos tipo examen para el reto final (PROVISIONAL)
+// Banco de situaciones para practicar (inventadas, con el formato del modelo público)
 const EXAM_CASES = [
-  "En un aula de 4.º de Primaria hay un alumno con altas capacidades y otro con problemas leves de audición. Vas a diseñar una actividad gamificada de Ciencias aplicando el DUA.",
-  "Una gamificación de 1.º de ESO se basa en puntos y ranking público. Los mismos cinco alumnos van siempre arriba y el resto ha dejado de participar.",
-  "Un docente usa Kahoot cada semana, pero no hace nada con los resultados y la nota final es la media de los Kahoot.",
-  "En 6.º de Primaria quieres evaluar una gamificación de lectura con portafolio digital, pero el curso pasado los portafolios fueron solo una colección de fotos.",
-  "Un equipo de 3.º de ESO hace un proyecto gamificado y cada estudiante pone nota a los demás del 1 al 10. Hay conflictos y notas por amistad.",
-  "En un aula de Infantil (5 años) quieres gamificar el reconocimiento de emociones. Hay una niña con TEA y un niño que acaba de llegar sin hablar castellano.",
-  "Una profesora quiere usar un agente de IA para dar feedback a 120 alumnos en su gamificación, pero teme que la IA invente errores.",
-  "Las analíticas de la plataforma muestran que un tercio del grupo abandona las misiones a partir de la cuarta semana de la gamificación.",
-  "Un centro quiere gamificar a la vez Música, Inglés, Educación Física y Matemáticas en 2.º de ESO con una misma narrativa.",
-  "Una alumna con altas capacidades termina los retos muy rápido, se aburre y dice que la gamificación «es para pequeños».",
-  "Un docente crea un Genially muy visual para evaluar, pero tiene poco contraste, vídeos sin subtítulos y textos largos.",
-  "En un grupo de Bachillerato la gamificación motiva, pero el docente no sabe cómo convertir lo que pasa en el juego en una calificación justa."
+  "Este año rediseñas tu asignatura con una gamificación inclusiva basada en el DUA 3.0. C1: contextualiza tu asignatura y la diversidad del aula (al menos un caso con necesidades especiales) y explica cómo aplicas los tres principios del DUA 3.0. C2: elige una herramienta para un portafolio digital y describe cómo lo usaría tu alumnado, con 2 evidencias de ejemplo.",
+  "Tu aula es muy heterogénea: 2 casos de altas capacidades y 3 estudiantes con dificultades con el idioma. C1: enuncia y justifica 2 dinámicas o mecánicas que promuevan colaboración y competencia sana. C2: diseña una rúbrica analítica (2 criterios, 4 niveles) ligada a una competencia clave y explica cómo la aplicarías.",
+  "En 4.º de Primaria tienes un alumno con altas capacidades y otro con problemas leves de audición. C1: diseña una actividad gamificada aplicando los tres principios del DUA. C2: propón 2 adaptaciones para cada uno de esos alumnos y justifícalas con un ejemplo.",
+  "Tu gamificación de 1.º de ESO funciona con puntos y ranking, pero los últimos han dejado de participar. C1: analiza el problema con los conceptos de la asignatura. C2: rediseña el sistema de evaluación con una lista de cotejo gamificada y feedback entre iguales.",
+  "En 6.º de Primaria quieres que el alumnado evidencie su aprendizaje en tu gamificación. C1: explica qué tipos de evaluación usarías y en qué momento. C2: diseña el portafolio digital: herramienta, estructura, evidencias y preguntas de reflexión.",
+  "Vas a usar herramientas digitales para evaluar tu gamificación en un centro con pocos dispositivos y un alumno con baja visión. C1: elige 2 herramientas y justifica su uso y su accesibilidad. C2: escribe un prompt para que la IA te ayude a adaptar un reto a ese alumno, con rol, objetivo, destinatarios, contexto y límites.",
+  "Es tu primera gamificación y quieres integrarla en una asignatura de Secundaria. C1: completa los bloques principales del Gamification Model Canvas para tu proyecto. C2: diseña el sistema de seguimiento y control de la clase, incluida una mecánica de retracción.",
+  "La plataforma de tu gamificación muestra que un tercio del grupo abandona las misiones a partir de la cuarta semana. C1: explica qué estrategias de evaluación formativa usarías para detectar qué ocurre. C2: diseña las instrucciones de un agente de IA que te ayude a dar feedback, con sus límites.",
+  "El claustro de tu centro duda de que la evaluación gamificada funcione. C1: apóyate en casos de éxito para explicar qué elementos clave garantizan que funcione. C2: diseña la evaluación de una propuesta gamificada para la etapa en la que trabajas.",
+  "En tu aula de Infantil (5 años) hay una niña con TEA y un niño recién llegado que no habla castellano. C1: explica cómo adaptarías una gamificación sobre las emociones según el DUA. C2: diseña cómo evaluarías el progreso de forma adecuada a la etapa."
 ];
 
 // Habitantes con dudas rápidas (verdadero/falso). 2 por mundo.
