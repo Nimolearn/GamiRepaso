@@ -107,4 +107,17 @@ rub.querySelectorAll('td.sel').forEach(td=>{const f=()=>{const i=+td.dataset.i;e
  r.innerHTML=`<b>Puntuación:</b> ${tot} de 16 · <b>Nota:</b> ${nota} · <b>Siguiente paso:</b> ${paso}`};
  td.onclick=f;td.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});
 </script>
+<script type="text/plain" id="prompt-texto">
+Actúa como diseñador de recursos educativos. Crea una página HTML en un solo archivo (HTML, CSS y JavaScript juntos, sin librerías externas) con un portafolio gamificado interactivo llamado «Diario del explorador» para alumnado de Primaria.
+
+Incluye 5 pestañas:
+1. Portada: nombre del avatar editable, barra de progreso de 5 misiones, sellos (🏅) y la regla «El sello se gana al reflexionar, no al subir el archivo». Casillas para marcar cada misión hecha.
+2. Qué entregar: tabla con las 5 misiones y su evidencia (ficha de observación con foto, esquema de una cadena alimentaria, foto del mural, infografía o audio de 1 minuto, mejor evidencia justificada).
+3. Página de misión: evidencia y tres preguntas de reflexión (¿Qué he aprendido? ¿Qué me ha costado y cómo lo he resuelto? ¿Qué haría distinto?) con cuadros de texto, un botón «Pedir el sello» que solo lo concede si las tres respuestas tienen al menos una frase, y un comentario del docente con un siguiente paso.
+4. Rúbrica: 4 criterios (evidencias, reflexión, uso del feedback, mejor evidencia) y 4 niveles (Aprendiz, Explorador, Guardián, Leyenda). Al hacer clic en un nivel por criterio, calcula la puntuación sobre 16, la nota sobre 10 y el siguiente paso del criterio más bajo.
+5. Cómo se evalúa: autoevaluación al cerrar cada misión, evaluación entre iguales con «Dos estrellas y un deseo» (sin nota), revisión docente cada dos semanas y nota final con la rúbrica, no con los puntos del juego.
+
+Guarda el progreso en el navegador (localStorage). Diseño claro, accesible (contraste alto, se puede usar con teclado) y adaptado a móvil. Textos en español y sin faltas.
+</script>
+<script src="prompt.js"></script>
 </body></html>

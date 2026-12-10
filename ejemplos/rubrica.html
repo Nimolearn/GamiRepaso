@@ -33,4 +33,14 @@ rub.querySelectorAll('td.sel').forEach(td=>{const f=()=>{const i=+td.dataset.i;e
  r.innerHTML=`<b>Puntuación:</b> ${tot} de 12 (${(tot/12*10).toFixed(1)}). `+(bajos.length?'<b>Siguiente paso:</b> '+bajos[0]:'<b>¡Insignia del equipo completa!</b> Reto opcional: enseña tu idea a otro equipo.')};
  td.onclick=f;td.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});
 </script>
+<script type="text/plain" id="prompt-texto">
+Actúa como diseñador de recursos educativos. Crea una página HTML en un solo archivo (HTML, CSS y JavaScript juntos, sin librerías externas) con una rúbrica analítica gamificada e interactiva llamada «Ingenieros del futuro».
+
+Criterios: «Explica el contenido con sus palabras», «Trabaja en su rol del equipo» y «Presenta la evidencia». Niveles: Aprendiz (1), Explorador (2), Guardián (3) y Leyenda (4), con un descriptor en positivo para cada casilla.
+
+Funcionamiento: el alumnado hace clic en el nivel alcanzado en cada criterio. La página marca la casilla elegida, calcula la puntuación sobre 12 y la nota sobre 10, desbloquea una insignia (💡, 🤝, 🎤) por cada criterio en nivel Guardián o superior, y muestra un siguiente paso concreto para el criterio más bajo. Si todos están en Guardián o más, muestra «¡Insignia del equipo completa!» y un reto opcional.
+
+Sirve para autoevaluación o coevaluación. Diseño claro, accesible (contraste alto, se puede usar con teclado) y adaptado a móvil. Textos en español y sin faltas.
+</script>
+<script src="prompt.js"></script>
 </body></html>
