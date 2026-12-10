@@ -370,6 +370,20 @@ body.prof #rotate{display:none!important}
 .dz .archelp{text-align:center;font-size:13px;opacity:.85;margin-top:4px}
 .dz .dzb.one .btn.big{font-size:22px!important;min-height:56px;letter-spacing:2px;background:#e63946;box-shadow:0 5px 0 #1b1730}
 @media (max-height:520px),(max-width:700px){.dz .arcfire{width:60px;height:60px;font-size:28px;right:8px;bottom:8px}.dz .archelp{font-size:11px}.dz .dzb.one .btn.big{font-size:18px!important;min-height:44px}}
+#celebra{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;background:rgba(10,8,30,.72);animation:pop .3s}
+#celebra .cconf{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#celebra .cconf i{position:absolute;top:-20px;width:10px;height:16px;opacity:.9;animation:cfall linear infinite}
+@keyframes cfall{to{transform:translateY(110vh) rotate(720deg)}}
+#celebra .ccard{position:relative;width:min(560px,92vw);padding:26px 26px 20px;text-align:center;color:var(--ink);background:linear-gradient(160deg,hsl(var(--hue) 90% 93%),#fffaf0 45%,hsl(calc(var(--hue) + 60) 85% 90%));border:5px solid var(--ink);box-shadow:8px 8px 0 var(--ink),0 0 0 10px hsl(var(--hue) 80% 60% / .55);animation:cbounce .7s cubic-bezier(.2,1.6,.4,1)}
+@keyframes cbounce{from{transform:scale(.4) rotate(-6deg)}to{transform:none}}
+#celebra .crib{display:inline-block;background:var(--ink);color:#ffd84a;padding:4px 14px;font-size:18px;letter-spacing:2px;margin-bottom:6px}
+#celebra .cic{font-size:76px;line-height:1.1;animation:cwob 1.6s ease-in-out infinite}
+@keyframes cwob{50%{transform:scale(1.12) rotate(6deg)}}
+#celebra .cname{font-size:36px;font-weight:bold;line-height:1.1;margin:6px 0;color:hsl(var(--hue) 70% 30%)}
+#celebra .cnext{font-size:26px;line-height:1.25}
+#celebra .cfr{font-size:20px;font-style:italic;margin:10px 0 8px}
+#celebra .cmeta{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:15px;opacity:.8;border-top:2px dashed var(--ink);padding-top:8px}
+#celebra .cbtns{display:flex;gap:10px;justify-content:center;margin-top:14px}
 </style>
 </head>
 <body>
@@ -1673,7 +1687,7 @@ if (Q.has("profe")) document.querySelectorAll("#game #chatlog, #game #tiles, #ga
 const SALA = (Q.get("sala") || "gami-repaso").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 30) || "gami-repaso";
 const IS_PROF = Q.has("profe");
 const PLAYPROF = !IS_PROF && Q.has("jugarprofe");
-const BUILD = "NLB202612101212";
+const BUILD = "NLB202612102027";
 // Si hay una versión nueva publicada, avisar para recargar (evita versiones viejas en caché)
 setInterval(async () => { if (location.protocol !== "https:") return; try { const t = await fetch(location.pathname + "?nocache=" + Date.now(), { cache: "no-store" }).then(r => r.text()); const m = t.match(/NLB(\d{9,})/); if (m && "NLB" + m[1] !== BUILD && !document.querySelector("#upd")) { document.body.insertAdjacentHTML("beforeend", `<div id="upd" style="position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:70;background:#ffd84a;border:3px solid #22202b;padding:8px 12px;font-family:monospace;box-shadow:4px 4px 0 #22202b">✨ Hay una versión nueva del juego <button class="btn sm" onclick="location.reload()">Actualizar</button></div>`); } } catch (e) {} }, 60000);
 const PROF_PIN = "GAMI";
@@ -1696,7 +1710,7 @@ const FOX = new Image(); FOX.src = window.FOX_SRC;
 // ---------- Sonido chiptune ----------
 let AC = null, muted = false;
 function beep(f = 660, d = .08, type = "square", v = .05, delay = 0) {
-  if (muted) return; try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); const o = AC.createOscillator(), g = AC.createGain(); o.type = type; o.frequency.value = f; g.gain.value = v; o.connect(g); g.connect(AC.destination); const t = AC.currentTime + delay; o.start(t); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.stop(t + d + .02); } catch (e) {}
+  try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); const o = AC.createOscillator(), g = AC.createGain(); o.type = type; o.frequency.value = f; g.gain.value = v; o.connect(g); g.connect(AC.destination); const t = AC.currentTime + delay; o.start(t); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.stop(t + d + .02); } catch (e) {}
 }
 const sfx = {
   ok() { beep(660, .08); beep(880, .08, "square", .05, .08); beep(1320, .12, "square", .05, .16); },
@@ -2020,14 +2034,15 @@ cv.addEventListener("click", e => {
   if (op) return openDM(op.prof ? "profe" : op.id, op.name);
   const npc = m.npcs.find(n => n.x === x && n.y === y);
   const portal = m.portals.find(p => p.x === x && p.y === y);
+  const isDesk = m.tiles && m.tiles[y * MW + x] === "desk";
   const goals = [];
-  if (npc) [[0, 1, "up"], [0, -1, "down"], [1, 0, "left"], [-1, 0, "right"]].forEach(([a, b, d]) => goals.push([x + a, y + b, d]));
+  if (npc || isDesk) [[0, 1, "up"], [0, -1, "down"], [1, 0, "left"], [-1, 0, "right"]].forEach(([a, b, d]) => goals.push([x + a, y + b, d]));
   else if (portal) [[0, 1, "up"], [0, -1, "down"], [1, 0, "left"], [-1, 0, "right"]].forEach(([a, b, d]) => goals.push([x + a, y + b, d]));
   else goals.push([x, y, null]);
   const path = bfs(m, [player.x, player.y], goals);
   if (!path) return;
   player.path = path.moves;
-  if (npc) { player.path.push(path.face); player.path.push("talk"); }
+  if (npc || isDesk) { player.path.push(path.face); player.path.push("talk"); }
   if (portal) player.path.push(path.face);
   if (!player.moving && player.path.length) { const nxt = player.path.shift(); if (nxt === "talk") interact(); else tryMove(nxt); }
 });
@@ -2136,14 +2151,49 @@ function linksHtml(ch) { return ch.links ? `<div class="links">${ch.links.map((l
 function fbBox(ok, text) { return `<div class="fb ${ok ? "ok" : "ko"}">${ok ? "✔ " : "✘ "}${esc(text || "")}</div>`; }
 function finish(ch, ok, tries, text, coins) {
   const first = !me.done[ch.id];
-  const before = crystals(me);
+  const before = crystals(me), unBefore = ALL.filter(w => unlocked(w.id)).map(w => w.id);
   me.done[ch.id] = { ok, tries, at: now() }; save();
   sendAnswer(ch, ok, tries, text && !["abierta", "caso", "recurso"].includes(ch.type) ? "Eligió: " + text : text);
   if (first) { addCoins(coins, "por \u0022" + ch.title + "\u0022"); sfx.ok(); const pp = petOf(); if (pp && pp.power === "coins") addCoins(3, "que ha encontrado " + pp.name, true); if (pp && pp.power === "heal" && me.lives < maxLives()) { me.lives++; save(); toast("🔥 " + pp.name + " te cura +1 ❤️"); } }
   const after = crystals(me);
   const nw = after.find(x => !before.includes(x));
+  celebrateNew(unBefore);
   if (nw) setTimeout(() => { sfx.crystal(); addCoins(COIN.crystal, "¡Cristal!"); toast(`💎 ¡Cristal de <b>${esc(WBYID[nw].name)}</b>!`, 4000); chatSys(`💎 ${me.name} ha conseguido el cristal de ${WBYID[nw].name}`); }, 600);
   updateHud();
+}
+// ---------- Cartel de mundo desbloqueado (único para cada estudiante) ----------
+const CELEB_FR = [
+  "Lo has conseguido con tu propio esfuerzo.", "Cada reto superado es un paso más hacia el examen.", "Tu constancia abre puertas: esta es la prueba.",
+  "Has demostrado que sabes aplicar lo aprendido.", "Nimo está orgulloso de tu progreso.", "Sigue así: estás construyendo tu propio camino.",
+  "Esto no es suerte: es aprendizaje.", "Has convertido la teoría en acción."];
+const CELEB_IC = { 1: "🌳", 2: "🌟", 3: "📚", 4: "🌊", 5: "💻", 6: "🏝️", 7: "🔭", 8: "🏰", 9: "🗼" };
+function hashStr(t) { let h = 2166136261; for (const ch of t) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+const celebQ = [];
+function celebrateNew(before) {
+  if (!me || me.allOpen) return; me.celeb = me.celeb || {};
+  ALL.filter(w => w.id && !before.includes(w.id) && unlocked(w.id) && !me.celeb[w.id]).forEach(w => { me.celeb[w.id] = Date.now(); celebQ.push(w.id); });
+  save(); if (celebQ.length && !$("#celebra")) setTimeout(showCeleb, 900);
+}
+function showCeleb() {
+  const wid = celebQ.shift(); if (!wid) return; const w = WBYID[wid]; if (!w) return showCeleb();
+  const name = me.name || "Aventurero/a", first = name.split(" ")[0], h = hashStr(name + "|" + wid + "|" + myId);
+  const code = "NIMO-" + wid + "-" + (h % 46656).toString(36).toUpperCase().padStart(3, "0");
+  const fr = CELEB_FR[h % CELEB_FR.length], hue = h % 360, date = new Date(me.celeb[wid] || Date.now()).toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" });
+  const label = wid === 9 ? "a la Torre de las Dudas" : "al mundo " + wid;
+  const conf = Array.from({ length: 40 }, (_, i) => `<i style="left:${(i * 37 + h) % 100}%;background:hsl(${(hue + i * 47) % 360} 90% 60%);animation-delay:${(i % 10) * .18}s;animation-duration:${2.4 + (i % 5) * .35}s"></i>`).join("");
+  const d = document.createElement("div"); d.id = "celebra";
+  d.innerHTML = `<div class="cconf">${conf}</div><div class="ccard" style="--hue:${hue}">
+    <div class="crib">✦ NUEVO MUNDO DESBLOQUEADO ✦</div>
+    <div class="cic">${CELEB_IC[wid] || "🌀"}</div>
+    <div class="cname">¡Enhorabuena, ${esc(name)}!</div>
+    <div class="cnext">Ya puedes ir <b>${esc(label)}</b>${wid === 9 ? "" : `:<br><b>${esc(w.name)}</b>`}</div>
+    <p class="cfr">${esc(fr)}</p>
+    <div class="cmeta"><span>🦊 Nimolearn · Gamificación</span><span>${esc(date)}</span><span>Sello ${code}</span></div>
+    <div class="cbtns"><button class="btn" id="cgo">🗺️ Ir al mapa</button><button class="btn ghost" id="cok">¡Seguir!</button></div></div>`;
+  document.body.appendChild(d); sfx.crystal(); setTimeout(() => sfx.crystal(), 500);
+  chatSys(`🎉 ${first} ha desbloqueado ${wid === 9 ? "la Torre de las Dudas" : "el mundo " + wid + " · " + w.name}`);
+  const close = go => { d.remove(); if (celebQ.length) setTimeout(showCeleb, 300); else if (go) { closeModal(); showOver(); } };
+  $("#cok").onclick = () => close(false); $("#cgo").onclick = () => close(true);
 }
 function helpBtn(ch) { return `<button class="btn ghost" id="help">🙋 Pedir ayuda en el chat</button>`; }
 function bindHelp(ch) { const b = $("#help"); if (b) b.onclick = () => { sendChat(`🙋 Necesito ayuda con \u0022${ch.title}\u0022 en ${WBYID[world].name}. ¿Alguien se viene?`); b.disabled = true; b.textContent = "Ayuda pedida ✔"; openSide("chat"); }; }
@@ -2302,7 +2352,7 @@ function bossFight(wid) {
   (function a(t) { if (!anim || !$("#bcv")) return; bc.clearRect(0, 0, 192, 200); bc.save(); if (hit > 0) { bc.translate((Math.random() - .5) * 10, 0); bc.globalAlpha = .6; hit--; } drawBoss(bc, 0, 0, 6, t, th, false); bc.restore(); requestAnimationFrame(a); })(0);
   const upd = () => { $("#bhp").style.width = (hp / maxHp * 100) + "%"; $("#blives").textContent = "❤️".repeat(me.lives) + "🖤".repeat(Math.max(0, maxLives() - me.lives)); };
   const end = win => { anim = false; clearInterval(timer); playMusic();
-    if (win) { me.boss[wid] = true; me.lives = maxLives(); save(); sfx.crystal(); addCoins(COIN.crystal + 15, "¡Guardián derrotado!"); const ab = ABIL.find(a => a.w === wid);
+    if (win) { const unB = ALL.filter(w => unlocked(w.id)).map(w => w.id); me.boss[wid] = true; celebrateNew(unB); me.lives = maxLives(); save(); sfx.crystal(); addCoins(COIN.crystal + 15, "¡Guardián derrotado!"); const ab = ABIL.find(a => a.w === wid);
       chatSys(`⚔️ ${me.name} ha derrotado a ${name} y gana ${ab.ic} ${ab.name}`); sendAnswer({ id: "boss" + wid, title: "Guardián: " + name }, true, 0, "derrotado");
       $("#bq").innerHTML = `<div class="fb ok">🏆 ¡Has derrotado a ${esc(name)}!<br>💎 Cristal de ${esc(WBYID[wid].name)}<br>Nueva habilidad: <b>${ab.ic} ${esc(ab.name)}</b> · ${esc(ab.desc)}</div><button class="btn" id="cont">¡Genial! ▶</button>`; }
     else { sendAnswer({ id: "boss" + wid, title: "Guardián: " + name }, false, 0, "derrotado por el guardián"); $("#bq").innerHTML = `<div class="fb ko">💔 ${esc(name)} te ha vencido... Recupera vidas en la Fuente del Aula o con los vecinos y vuelve a intentarlo. ¡Ahora sabes más!</div><button class="btn" id="cont">Volver</button>`; }
@@ -2561,7 +2611,7 @@ function openShop(tab) {
   <p><button class="btn sm" id="shprof">✏️ Cambiar mi nombre, piel o pelo</button></p>
   <p class="ctext">Llegaste con lo puesto. Gana monedas en los mundos, en el chat y ayudando a otros, y desbloquea atuendos. ¡Todos verán tu nuevo look!</p>
   <div class="shop">${SKINS.map(s => { const o = owned.has(s.id), eq = me.skin === s.id; return `<div class="sk ${eq ? "eq" : ""}"><canvas width="96" height="96" data-sk="${s.id}"></canvas><b>${esc(s.name)}</b><small>${esc(s.desc)}</small>${SKIN_ABIL[s.id] ? `<small class="perk" title="${esc(SKIN_ABIL[s.id].map(a => ABIL.find(b => b.id === a).desc).join(" "))}">Poder: ${esc(skinPerk(s.id))}</small>` : ""}${eq ? `<button class="btn sm" disabled>Puesto ✔</button>` : o ? `<button class="btn sm" data-eq="${s.id}">Ponérmelo</button>` : `<button class="btn sm buy" data-buy="${s.id}" ${me.coins < s.price ? "disabled" : ""}>🪙 ${s.price}</button>`}</div>`; }).join("")}</div>
-  <h3 class="shh" id="shdesk">🖥️ Mi escritorio ${myDeskKey() ? "" : "<small>(primero elige uno libre en el aula o en la 📚 Biblioteca, puerta P)</small>"}</h3>
+  <h3 class="shh" id="shdesk">🖥️ Mi escritorio ${myDeskKey() ? `<button class="btn sm" id="bgodesk">🚶 Ir a mi escritorio</button>` : "<small>(primero elige uno libre en el aula o en la 📚 Biblioteca, puerta P: acércate o haz clic en una mesa vacía)</small>"}</h3>
   <div class="shop">${DESK_ITEMS.map(t => { const o = (me.deskItems || []).includes(t.id); return `<div class="sk"><div class="tic">${t.ic}</div><b>${esc(t.name)}</b>${o ? `<button class="btn sm" disabled>En tu mesa ✔</button>` : `<button class="btn sm buy" data-db="${t.id}" ${me.coins < t.price ? "disabled" : ""}>🪙 ${t.price}</button>`}</div>`; }).join("")}</div>
   <h3 class="shh">🛠️ Herramientas (rompen obstáculos y abren cofres)</h3>
   <div class="shop">${TOOLS.map(t => { const o = (me.tools || []).includes(t.id); return `<div class="sk"><div class="tic">${t.ic}</div><b>${esc(t.name)}</b><small>${esc(t.desc)}</small>${o ? `<button class="btn sm" disabled>Tuya ✔</button>` : `<button class="btn sm buy" data-tb="${t.id}" ${me.coins < t.price ? "disabled" : ""}>🪙 ${t.price}</button>`}</div>`; }).join("")}</div>
@@ -2571,6 +2621,7 @@ function openShop(tab) {
   mbody.querySelectorAll("[data-sk]").forEach(c => { const k = c.getContext("2d"); k.imageSmoothingEnabled = false; k.scale(5, 5); drawChar(k, 1.5, 2, "down", 0, lookOf({ ...me, skin: c.dataset.sk })); });
   mbody.querySelectorAll("[data-pt]").forEach(c => { const k = c.getContext("2d"); k.imageSmoothingEnabled = false; k.fillStyle = "#9fdc85"; k.fillRect(0, 0, 96, 96); k.scale(6, 6); drawPet(k, 3, 2, c.dataset.pt, 0); });
   mbody.querySelectorAll("[data-db]").forEach(b => b.onclick = () => { const t = DESK_ITEMS.find(x => x.id === b.dataset.db); if (me.coins < t.price) return; me.coins -= t.price; me.deskItems = (me.deskItems || []).concat(t.id); save(); deskSync(); sfx.crystal(); toast(`${t.ic} ¡${esc(t.name)} para tu escritorio!`); openShop("desk"); });
+  const gd = $("#bgodesk"); if (gd) gd.onclick = goMyDesk;
   if (tab === "desk") setTimeout(() => { const h = $("#shdesk"); if (h) h.scrollIntoView(); }, 30);
   mbody.querySelectorAll("[data-tb]").forEach(b => b.onclick = () => { const t = TOOLS.find(x => x.id === b.dataset.tb); if (me.coins < t.price) return; me.coins -= t.price; me.tools = (me.tools || []).concat(t.id); save(); sfx.crystal(); toast(`${t.ic} ¡Ya tienes ${esc(t.name)}! Busca obstáculos en los mundos.`); openShop(); });
   mbody.querySelectorAll("[data-pb]").forEach(b => b.onclick = () => { const p = PETS.find(x => x.id === b.dataset.pb); if (me.coins < p.price) return; me.coins -= p.price; me.pets = (me.pets || []).concat(p.id); me.pet = p.id; save(); sfx.crystal(); toast(`🐾 ¡${esc(p.name)} se une a tu aventura!`); chatSys(`🐾 ${me.name} ha adoptado a ${p.name}`); sendPresence(true); openShop(); });
@@ -2583,9 +2634,9 @@ function openShop(tab) {
 }
 $("#bShop").onclick = () => { openShop(); const b = $("#shprof"); if (b) b.onclick = openProfile; };
 $("#bHelp").onclick = () => openNimo();
-function setMuted(m) { muted = m; localStorage.setItem("nimogami_mute", m ? "1" : "0"); if (MUSIC.on === muted) MUSIC.toggle(); if (muted) MUSIC.stop(); document.querySelectorAll(".bmute").forEach(b => b.textContent = muted ? "🔇 Música: NO" : "🎵 Música: SÍ"); if (!muted && !$("#game").classList.contains("hide")) playMusic(); }
+function setMuted(m) { muted = m; localStorage.setItem("nimogami_music", m ? "0" : "1"); if (MUSIC.on === muted) MUSIC.toggle(); if (muted) MUSIC.stop(); document.querySelectorAll(".bmute").forEach(b => b.textContent = muted ? "🔇 Música: NO" : "🎵 Música: SÍ"); if (!muted && !$("#game").classList.contains("hide")) playMusic(); }
 document.querySelectorAll(".bmute").forEach(b => b.onclick = () => setMuted(!muted));
-setMuted(localStorage.getItem("nimogami_mute") !== "0");
+setMuted(localStorage.getItem("nimogami_music") !== "1");
 
 // ---------- Red (MQTT) ----------
 let mq = null, online = false;
@@ -2761,7 +2812,7 @@ function voiceSync() {
   const want = new Set(pool.filter(o => ok(o) && inEar(o)).map(o => o.peer));
   const hear = new Set(pool.filter(o => ok(o) && audible(o)).map(o => o.peer));
   // volumen por cercanía: sin cortar la llamada (así no se encoge/estira la ventana ni tarda en volver)
-  Object.keys(voice.calls).forEach(pid => { const t = document.querySelector(`#tiles [data-t="${CSS.escape(pid)}"]`); if (!t) return; const v = t.querySelector("video"), on = hear.has(pid); if (v) { v.muted = !on; v.volume = 1; } t.classList.toggle("far", !on); });
+  Object.keys(voice.calls).forEach(pid => { const t = document.querySelector(`#tiles [data-t="${CSS.escape(pid)}"]`); if (!t) return; const v = t.querySelector("video"), on = hear.has(pid); if (v) { const was = v.muted; v.muted = !on; v.volume = 1; if (on && (was || v.paused)) playTile(v); } t.classList.toggle("far", !on); });
   // llamar solo si mi id es "mayor" para no duplicar
   want.forEach(pid => { vmiss[pid] = 0; if (!voice.calls[pid] && voice.peerId > pid) { const c = voice.peer.call(pid, voice.stream); if (c) hookCall(c, pid); } });
   const bv = $("#bVoice"); if (bv && voice.on) { const names = [...hear].map(pid => { const o = pool.find(x => x.peer === pid); return o ? o.name.split(" ")[0] : "?"; }); bv.textContent = names.length ? "🔊 Hablando con " + names.join(", ") : "🎧 Voz: SÍ (acércate a alguien)"; }
@@ -2778,9 +2829,12 @@ function voiceWorldChanged() { if (voice.on) { Object.values(voice.calls).forEac
 function addTile(id, name, stream, mine) {
   let t = document.querySelector(`#tiles [data-t="${CSS.escape(id)}"]`);
   if (!t) { t = document.createElement("div"); t.className = "tile" + (mine ? " me" : ""); t.dataset.t = id; t.innerHTML = `<video autoplay playsinline ${mine ? "muted" : ""}></video><span></span>`; $("#tiles").appendChild(t); }
-  const v = t.querySelector("video"); if (mine) { v.muted = true; v.volume = 0; } v.srcObject = stream; t.querySelector("span").textContent = name;
+  const v = t.querySelector("video"); if (mine) { v.muted = true; v.volume = 0; } if (v.srcObject !== stream) { v.srcObject = stream; playTile(v); } t.querySelector("span").textContent = name;
   t.classList.toggle("audio", !stream.getVideoTracks().length);
 }
+// algunos navegadores (Safari, iPad, Chrome con pestañas en segundo plano) no arrancan el audio solos: se fuerza y, si lo bloquean, se pide un toque
+let audioBlocked = false;
+function playTile(v) { const pr = v.play && v.play(); if (pr && pr.catch) pr.catch(() => { if (audioBlocked) return; audioBlocked = true; toast("🔊 Toca la pantalla para oír a tus compañeros", 6000); const go = () => { audioBlocked = false; document.querySelectorAll("#tiles video").forEach(x => { const q = x.play(); if (q && q.catch) q.catch(() => {}); }); }; document.addEventListener("pointerdown", go, { once: true, capture: true }); document.addEventListener("keydown", go, { once: true, capture: true }); }); }
 function removeTile(id) { const t = document.querySelector(`#tiles [data-t="${CSS.escape(id)}"]`); if (t) t.remove(); }
 function updateVoiceUI() {
   const st = $("#vstate"); if (!st) return;
@@ -2999,9 +3053,18 @@ function openDesk(wid, x, y) {
   const key = deskKey(wid, x, y), d = desks[key], mine = myDeskKey();
   if (d && d.id !== myId) return deskInfo(d);
   if (d && d.id === myId) return openShop("desk");
-  if (IS_PROF) return;
+  if (IS_PROF) return toast("👨‍🏫 En el panel del profe no se pueden coger escritorios. Usa \u0022Jugar como profe\u0022.");
   const take = () => { if (mine) { const old = desks[mine]; delete desks[mine]; pubDesk(mine); desks[key] = Object.assign({}, old, { key, t: now() }); } else desks[key] = { key, id: myId, name: me.name, e: me.e || "🦊", items: me.deskItems || [], t: now() }; saveDesks(); pubDesk(key); sfx.crystal(); toast("🪑 ¡Este escritorio ya es tuyo! Decóralo desde la 👕 Tienda."); };
   if (mine) talk(["Ya tienes un escritorio en otro sitio. ¿Te mudas aquí con todas tus cosas?"], "Escritorio", null, take); else take();
+}
+function goMyDesk() {
+  const k = myDeskKey(); if (!k) return toast("Aún no tienes escritorio: elige uno libre en el aula o en la Biblioteca.");
+  const [wid, x, y] = k.split("-").map(Number); const m = getMap(wid);
+  const spot = [[0, 1, "up"], [0, -1, "down"], [-1, 0, "right"], [1, 0, "left"]].map(([a, b, d]) => [x + a, y + b, d]).find(([a, b]) => !solid(m, a, b));
+  if (!spot) return toast("No encuentro sitio junto a tu escritorio 😕");
+  closeModal(); const moved = world !== wid; world = wid; place(spot[0], spot[1], spot[2]); me.world = world; save(); updateHud(); sendPresence(true);
+  if (moved) { voiceWorldChanged(); playMusic(); }
+  toast("🖥️ ¡Estás en tu escritorio! Pulsa E (o haz clic en la mesa) para abrirlo.");
 }
 function deskSync() { const k = myDeskKey(); if (!k) return; desks[k].name = me.name; desks[k].e = me.e || "🦊"; desks[k].items = me.deskItems || []; desks[k].t = now(); saveDesks(); pubDesk(k); }
 // ---------- Duelo por un escritorio (preguntas rápidas tipo Kahoot) ----------
@@ -3496,7 +3559,7 @@ function dzStart() {
   }
   next(); requestAnimationFrame(frame);
 }
-if (Q.has("debug")) window.__nl = { realEnter: enterWorld, place, tryMove, player: () => player, openDesk, duelMsg, deskInfo, openMision, desks: () => desks, getMap, checkTrap, interactObst, openDesafio, openRecreo, dzStart, dzMenu, arcStart, openCaso, openChallenge, openBoss, bossFight, openShop, openMap, enterWorld: w => { world = w; }, others: () => others, me: () => me, setMe: o => Object.assign(me, o), openQuick, talkSkip };
+if (Q.has("debug")) window.__nl = { realEnter: enterWorld, place, tryMove, player: () => player, openDesk, duelMsg, deskInfo, openMision, desks: () => desks, getMap, checkTrap, interactObst, openDesafio, openRecreo, celebrateNew, goMyDesk, me: () => me, dzStart, dzMenu, arcStart, openCaso, openChallenge, openBoss, bossFight, openShop, openMap, enterWorld: w => { world = w; }, others: () => others, me: () => me, setMe: o => Object.assign(me, o), openQuick, talkSkip };
 // ---------- Arranque ----------
 document.querySelectorAll(".sala").forEach(e => e.textContent = SALA);
 if (IS_PROF) { $("#login").classList.add("hide"); showProf(); } else showLogin();

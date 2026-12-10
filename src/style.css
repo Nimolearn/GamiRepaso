@@ -361,3 +361,17 @@ body.prof #rotate{display:none!important}
 .dz .archelp{text-align:center;font-size:13px;opacity:.85;margin-top:4px}
 .dz .dzb.one .btn.big{font-size:22px!important;min-height:56px;letter-spacing:2px;background:#e63946;box-shadow:0 5px 0 #1b1730}
 @media (max-height:520px),(max-width:700px){.dz .arcfire{width:60px;height:60px;font-size:28px;right:8px;bottom:8px}.dz .archelp{font-size:11px}.dz .dzb.one .btn.big{font-size:18px!important;min-height:44px}}
+#celebra{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;background:rgba(10,8,30,.72);animation:pop .3s}
+#celebra .cconf{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#celebra .cconf i{position:absolute;top:-20px;width:10px;height:16px;opacity:.9;animation:cfall linear infinite}
+@keyframes cfall{to{transform:translateY(110vh) rotate(720deg)}}
+#celebra .ccard{position:relative;width:min(560px,92vw);padding:26px 26px 20px;text-align:center;color:var(--ink);background:linear-gradient(160deg,hsl(var(--hue) 90% 93%),#fffaf0 45%,hsl(calc(var(--hue) + 60) 85% 90%));border:5px solid var(--ink);box-shadow:8px 8px 0 var(--ink),0 0 0 10px hsl(var(--hue) 80% 60% / .55);animation:cbounce .7s cubic-bezier(.2,1.6,.4,1)}
+@keyframes cbounce{from{transform:scale(.4) rotate(-6deg)}to{transform:none}}
+#celebra .crib{display:inline-block;background:var(--ink);color:#ffd84a;padding:4px 14px;font-size:18px;letter-spacing:2px;margin-bottom:6px}
+#celebra .cic{font-size:76px;line-height:1.1;animation:cwob 1.6s ease-in-out infinite}
+@keyframes cwob{50%{transform:scale(1.12) rotate(6deg)}}
+#celebra .cname{font-size:36px;font-weight:bold;line-height:1.1;margin:6px 0;color:hsl(var(--hue) 70% 30%)}
+#celebra .cnext{font-size:26px;line-height:1.25}
+#celebra .cfr{font-size:20px;font-style:italic;margin:10px 0 8px}
+#celebra .cmeta{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:15px;opacity:.8;border-top:2px dashed var(--ink);padding-top:8px}
+#celebra .cbtns{display:flex;gap:10px;justify-content:center;margin-top:14px}
