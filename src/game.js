@@ -10,12 +10,12 @@ const BUILD = "NLB__BUILDID__";
 setInterval(async () => { if (location.protocol !== "https:") return; try { const t = await fetch(location.pathname + "?nocache=" + Date.now(), { cache: "no-store" }).then(r => r.text()); const m = t.match(/NLB(\d{9,})/); if (m && "NLB" + m[1] !== BUILD && !document.querySelector("#upd")) { document.body.insertAdjacentHTML("beforeend", `<div id="upd" style="position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:70;background:#ffd84a;border:3px solid #22202b;padding:8px 12px;font-family:monospace;box-shadow:4px 4px 0 #22202b">✨ Hay una versión nueva del juego <button class="btn sm" onclick="location.reload()">Actualizar</button></div>`); } } catch (e) {} }, 60000);
 const PROF_PIN = "GAMI";
 const ACCESS_KEY = "UNIRRepasoGAMI";
-let SHEET_URL = Q.get("hoja") || localStorage.getItem("nimolearn_sheet") || window.NIMO_SHEET || "https://script.google.com/macros/s/AKfycbxZBqSYssKaC0p3-kJE_nYAHpH2KI4tcDYpL3_rb8_xMqJIQZAuKnovh-rR9kros-u9/exec";
+let SHEET_URL = Q.get("hoja") || localStorage.getItem("nimogami_sheet") || window.NIMO_SHEET || "";
 const wallLive = [];
 const GROUPS = (Q.get("grupos") || "1,3,4,5").split(",").map(s => s.trim()).filter(Boolean);
 const BROKERS = ["wss://broker.hivemq.com:8884/mqtt", "wss://broker.emqx.io:8084/mqtt"];
 const BASE = `nimolearn/v1/${SALA}`;
-const LS = `nimolearn_${SALA}` + (PLAYPROF ? "_profe" : "");
+const LS = `nimogami_${SALA}` + (PLAYPROF ? "_profe" : "");
 const COIN = { first: 15, retry: 8, open: 12, resource: 10, quick: 8, crystal: 25, chat: 1, chatMax: 10, kudos: 5 };
 const ALL = WORLDS.concat([TOWER]);
 const WBYID = Object.fromEntries(ALL.map(w => [w.id, w]));
@@ -783,16 +783,16 @@ $("#bVoice") && ($("#bVoice").onclick = () => { if (voice.on) voiceStop(); else 
 
 // ---------- Admin: el profe edita el juego sin tocar código ----------
 let CFG = { edits: {}, quick: {}, settings: {} };
-try { if (IS_PROF) CFG = Object.assign(CFG, JSON.parse(localStorage.getItem("nimolearn_cfg_" + SALA) || "{}")); } catch (e) {}
+try { if (IS_PROF) CFG = Object.assign(CFG, JSON.parse(localStorage.getItem("nimogami_cfg_" + SALA) || "{}")); } catch (e) {}
 const ORIG = {}; ALL.forEach(w => w.challenges.forEach(c => ORIG[c.id] = JSON.parse(JSON.stringify(c))));
 function chById(id) { for (const w of ALL) { const c = w.challenges.find(x => x.id === id); if (c) return c; } return null; }
 function applyCfg(d) {
   if (!d) return;
   if (d.edits) Object.entries(d.edits).forEach(([id, e]) => { const c = chById(id); if (c && ORIG[id]) { Object.keys(c).forEach(k => delete c[k]); Object.assign(c, JSON.parse(JSON.stringify(ORIG[id])), e); } });
   if (d.quick) Object.entries(d.quick).forEach(([k, q]) => { const [w, i] = k.split(":"); if (QUICK[w] && QUICK[w][i]) Object.assign(QUICK[w][i], q); });
-  if (d.settings && d.settings.notice && !IS_PROF && d.settings.notice !== localStorage.getItem("nimolearn_notice_" + SALA)) { localStorage.setItem("nimolearn_notice_" + SALA, d.settings.notice); setTimeout(() => toast("📌 " + esc(d.settings.notice), 8000), 1500); }
+  if (d.settings && d.settings.notice && !IS_PROF && d.settings.notice !== localStorage.getItem("nimogami_notice_" + SALA)) { localStorage.setItem("nimogami_notice_" + SALA, d.settings.notice); setTimeout(() => toast("📌 " + esc(d.settings.notice), 8000), 1500); }
 }
-function pubCfg() { localStorage.setItem("nimolearn_cfg_" + SALA, JSON.stringify(CFG)); if (mq && online) mq.publish(`nimolearn/v1/cfg-${SALA}`, JSON.stringify(Object.assign({ sheet: SHEET_URL }, CFG)), { retain: true, qos: 1 }); }
+function pubCfg() { localStorage.setItem("nimogami_cfg_" + SALA, JSON.stringify(CFG)); if (mq && online) mq.publish(`nimolearn/v1/cfg-${SALA}`, JSON.stringify(Object.assign({ sheet: SHEET_URL }, CFG)), { retain: true, qos: 1 }); }
 function openAdmin(sel) {
   const wid = sel ? +sel.split("|")[0] : 1, w = WBYID[wid];
   const chId = sel && sel.split("|")[1] || w.challenges[0].id, c = chById(chId);
@@ -826,16 +826,16 @@ function openAdmin(sel) {
   $("#anoticeb").onclick = () => { CFG.settings.notice = $("#anotice").value.trim(); pubCfg(); toast("📌 Aviso publicado"); };
   $("#apetb").onclick = () => {
     const t = $("#apet").value.trim(); if (t.length < 3) { toast("Escribe la petición"); return; }
-    const id = "pet-" + Date.now().toString(36), mine = JSON.parse(localStorage.getItem("nimolearn_pets") || "[]");
+    const id = "pet-" + Date.now().toString(36), mine = JSON.parse(localStorage.getItem("nimogami_pets") || "[]");
     try { fetch(SHEET_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ name: "Profe", group: "", worldName: "Admin", title: "Petición a Claude", ok: null, tries: "", text: t, sala: "__peticiones__", id }) }).catch(() => {}); } catch (e) {}
-    mine.unshift({ id, text: t, t: Date.now() }); localStorage.setItem("nimolearn_pets", JSON.stringify(mine.slice(0, 50)));
+    mine.unshift({ id, text: t, t: Date.now() }); localStorage.setItem("nimogami_pets", JSON.stringify(mine.slice(0, 50)));
     $("#apet").value = ""; toast("📨 Petición enviada. Claude la verá en la próxima revisión (cada hora)."); loadPets();
   };
   loadPets();
 }
 async function loadPets() {
   const box = $("#apetl"); if (!box) return;
-  const mine = JSON.parse(localStorage.getItem("nimolearn_pets") || "[]"); let st = {};
+  const mine = JSON.parse(localStorage.getItem("nimogami_pets") || "[]"); let st = {};
   try { const r = await fetch("peticiones.json?t=" + Date.now(), { cache: "no-store" }); if (r.ok) (await r.json()).forEach(x => st[x.id] = x); } catch (e) {}
   const ids = new Set(mine.map(x => x.id)); Object.values(st).forEach(x => { if (!ids.has(x.id)) mine.push({ id: x.id, text: x.text, t: x.t || 0 }); });
   if (!mine.length) { box.innerHTML = "Aún no has enviado peticiones."; return; }
@@ -912,16 +912,16 @@ function openShop(tab) {
 }
 $("#bShop").onclick = () => { openShop(); const b = $("#shprof"); if (b) b.onclick = openProfile; };
 $("#bHelp").onclick = () => openNimo();
-function setMuted(m) { muted = m; localStorage.setItem("nimolearn_mute", m ? "1" : "0"); if (MUSIC.on === muted) MUSIC.toggle(); if (muted) MUSIC.stop(); document.querySelectorAll(".bmute").forEach(b => b.textContent = muted ? "🔇 Música: NO" : "🎵 Música: SÍ"); if (!muted && !$("#game").classList.contains("hide")) playMusic(); }
+function setMuted(m) { muted = m; localStorage.setItem("nimogami_mute", m ? "1" : "0"); if (MUSIC.on === muted) MUSIC.toggle(); if (muted) MUSIC.stop(); document.querySelectorAll(".bmute").forEach(b => b.textContent = muted ? "🔇 Música: NO" : "🎵 Música: SÍ"); if (!muted && !$("#game").classList.contains("hide")) playMusic(); }
 document.querySelectorAll(".bmute").forEach(b => b.onclick = () => setMuted(!muted));
-setMuted(localStorage.getItem("nimolearn_mute") !== "0");
+setMuted(localStorage.getItem("nimogami_mute") !== "0");
 
 // ---------- Red (MQTT) ----------
 let mq = null, online = false;
 const myId = IS_PROF ? "profe-" + uid() : PLAYPROF ? "profe-juega" : ((load() && load().id) || uid());
 const TAB = uid(); let dormant = false;
 // Solo UNA pestaña activa por jugador: si abres el juego otra vez, la vieja se duerme (si no, tu muñeco salta entre dos sitios)
-try { const tbc = new BroadcastChannel("nimolearn-tab-" + myId); const wake = () => { dormant = false; const z = document.getElementById("dormant"); if (z) z.remove(); tbc.postMessage({ tab: TAB }); sendPresence && setTimeout(() => sendPresence(true), 50); };
+try { const tbc = new BroadcastChannel("nimogami-tab-" + myId); const wake = () => { dormant = false; const z = document.getElementById("dormant"); if (z) z.remove(); tbc.postMessage({ tab: TAB }); sendPresence && setTimeout(() => sendPresence(true), 50); };
   tbc.onmessage = e => { if (!e.data || e.data.tab === TAB || IS_PROF) return; dormant = true; if (typeof voiceStop === "function" && voice.on) voiceStop(); if (!document.getElementById("dormant")) { const z = document.createElement("div"); z.id = "dormant"; z.innerHTML = '<div><h2>💤 El juego está abierto en otra pestaña</h2><p>Para que tu personaje no salte de un sitio a otro, solo puede estar activo en una.</p><button class="btn">Jugar aquí</button></div>'; z.querySelector("button").onclick = wake; document.body.appendChild(z); } };
   if (!IS_PROF) setTimeout(() => tbc.postMessage({ tab: TAB }), 300); } catch (e) {}
 const DMID = (IS_PROF || PLAYPROF) ? "profe" : myId;
@@ -981,7 +981,7 @@ function onMsg(sub, d) {
   else if (sub === "chat") { chatLog.push(d); if (chatLog.length > 300) chatLog.shift(); renderChat(); if (d.id !== myId && mentionsMe(d)) { toast(`📣 <b>${esc(d.name)}</b> te ha mencionado: ${esc(d.text.slice(0, 80))}`, 6000); try { sfx.coin(); } catch (e) {} $("#bChat") && $("#bChat").classList.add("ping"); } if (IS_PROF) profChat(d); else if (d.id !== myId && !sideOpen("chat")) { $("#bChat").classList.add("ping"); } }
   else if (sub === "dm") { if (d.to === DMID && d.from !== DMID) gotDM(d); }
   else if (sub === "ans") { if (IS_PROF) profAns(d); else if (d.kind !== "link" && d.id !== myId) { wallLive.push(d); if (wallLive.length > 500) wallLive.shift(); } }
-  else if (sub === "cfg") { if (d.sheet && d.sheet !== SHEET_URL) { SHEET_URL = d.sheet; localStorage.setItem("nimolearn_sheet", SHEET_URL); } applyCfg(d); }
+  else if (sub === "cfg") { if (d.sheet && d.sheet !== SHEET_URL) { SHEET_URL = d.sheet; localStorage.setItem("nimogami_sheet", SHEET_URL); } applyCfg(d); }
   else if (sub === "kudos") { if (d.to === myId && !IS_PROF) { addCoins(COIN.kudos, `🙌 de ${d.fromName}`); } chatSys(`🙌 ${d.fromName} da las gracias a ${d.toName}`, true); }
   else if (sub === "prof") {
     if (IS_PROF) return;
@@ -1041,7 +1041,7 @@ $("#bChat") && ($("#bChat").onclick = () => { document.body.classList.toggle("si
 // ---------- Voz y cámara (WebRTC con PeerJS) ----------
 const voice = { on: false, cam: false, stream: null, peer: null, peerId: null, calls: {} };
 // Solo UNA pestaña por ordenador con la voz: evita oírse a uno mismo / voz doble
-let vbc = null; try { vbc = new BroadcastChannel("nimolearn-voz"); vbc.onmessage = e => { if (e.data && e.data.on && e.data.tab !== TAB && voice.on) { voiceStop(); toast("🎧 La voz se ha pasado a tu otra pestaña del juego (solo puede estar en una)", 5000); } }; } catch (e) {}
+let vbc = null; try { vbc = new BroadcastChannel("nimogami-voz"); vbc.onmessage = e => { if (e.data && e.data.on && e.data.tab !== TAB && voice.on) { voiceStop(); toast("🎧 La voz se ha pasado a tu otra pestaña del juego (solo puede estar en una)", 5000); } }; } catch (e) {}
 async function voiceStart(cam) {
   if (vbc) vbc.postMessage({ on: true, tab: TAB });
   try {
@@ -1135,7 +1135,7 @@ function showLogin() {
   const prev = load();
   $("#lgroup").innerHTML = GROUPS.map(g => `<option value="${esc(g)}">Grupo ${esc(g)}</option>`).join("") + `<option value="otro">Otro</option>`;
   const st = { tone: prev ? prev.tone : 0, hair: prev ? prev.hair : 0, g: prev && prev.g || "chico", e: prev && prev.e || "🦊" };
-  if (PLAYPROF || localStorage.getItem("nimolearn_key") === "ok") { const pw = $("#lkey").closest(".pw"); pw.previousElementSibling.style.display = "none"; pw.style.display = "none"; }
+  if (PLAYPROF || localStorage.getItem("nimogami_key") === "ok") { const pw = $("#lkey").closest(".pw"); pw.previousElementSibling.style.display = "none"; pw.style.display = "none"; }
   let fresh = false;
   if (prev) { $("#lname").value = prev.name; $("#lgroup").value = prev.group; $("#lcont").textContent = `▶ Continuar como ${prev.name}`;
     let nb = $("#lnew"); if (!nb) { nb = document.createElement("button"); nb.type = "button"; nb.id = "lnew"; nb.className = "btn ghost"; $("#lcont").after(nb); }
@@ -1160,7 +1160,7 @@ function showLogin() {
   $("#lform").onsubmit = e => {
     e.preventDefault();
     const name = $("#lname").value.trim().replace(/\s+/g, " ").slice(0, 24); if (name.length < 2) { $("#lname").focus(); return; }
-    if (!PLAYPROF && localStorage.getItem("nimolearn_key") !== "ok") { if ($("#lkey").value.trim() !== ACCESS_KEY) { toast("🔒 Clave de acceso incorrecta"); sfx.bad(); $("#lkey").focus(); return; } localStorage.setItem("nimolearn_key", "ok"); }
+    if (!PLAYPROF && localStorage.getItem("nimogami_key") !== "ok") { if ($("#lkey").value.trim() !== ACCESS_KEY) { toast("🔒 Clave de acceso incorrecta"); sfx.bad(); $("#lkey").focus(); return; } localStorage.setItem("nimogami_key", "ok"); }
     clearInterval(iv);
     me = Object.assign({ id: myId, coins: 0, done: {}, owned: ["aprendiz"], skin: "aprendiz", world: 0, texts: {}, lives: 3, boss: {} }, fresh ? {} : prev || {}, { name, group: $("#lgroup").value, g: st.g, e: st.e, tone: st.tone, hair: st.hair });
     if (imported) Object.assign(me, imported, { name, group: $("#lgroup").value });
@@ -1197,7 +1197,7 @@ function showProf() {
   $("#pfilter").onchange = renderAnswers; $("#ponlyopen").onchange = renderAnswers;
   $("#pmsgf").onsubmit = e => { e.preventDefault(); const v = $("#pmsg").value.trim(); if (!v) return; pub("prof", { cmd: "msg", text: v }); $("#pmsg").value = ""; toast("Mensaje enviado a todos"); };
   $("#psheet").value = SHEET_URL;
-  $("#psheetb").onclick = () => { const u = $("#psheet").value.trim(); if (!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec/.test(u)) { toast("Pega la URL de la app web (https://script.google.com/macros/s/.../exec)"); return; } SHEET_URL = u; localStorage.setItem("nimolearn_sheet", u); if (mq && online) pubCfg(); toast("✔ Hoja conectada: el alumnado ya envía allí sus respuestas"); };
+  $("#psheetb").onclick = () => { const u = $("#psheet").value.trim(); if (!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec/.test(u)) { toast("Pega la URL de la app web (https://script.google.com/macros/s/.../exec)"); return; } SHEET_URL = u; localStorage.setItem("nimogami_sheet", u); if (mq && online) pubCfg(); toast("✔ Hoja conectada: el alumnado ya envía allí sus respuestas"); };
   $("#pclose") && ($("#pclose").onclick = () => { if (confirm("¿Volver a cerrar los mundos? Cada estudiante conserva lo que haya desbloqueado por su cuenta.")) { pub("prof", { cmd: "close" }); toast("Mundos restablecidos"); } });
   $("#popen").onclick = () => { if (confirm("¿Abrir todos los mundos (y la Torre) a todo el alumnado?")) { pub("prof", { cmd: "open" }); toast("Mundos abiertos"); } };
   $("#plives").onclick = () => { pub("prof", { cmd: "lives" }); toast("Vidas restauradas"); };
@@ -1270,8 +1270,8 @@ const DESK_ITEMS = [
   { id: "taza", ic: "☕", name: "Taza", price: 20 }, { id: "cascos", ic: "🎧", name: "Auriculares", price: 90 },
   { id: "silla", ic: "🪑", name: "Silla gamer", price: 150 }, { id: "trofeo", ic: "🏆", name: "Trofeo", price: 200 }
 ];
-const desks = JSON.parse(localStorage.getItem("nimolearn_desks_" + SALA) || "{}");
-function saveDesks() { try { localStorage.setItem("nimolearn_desks_" + SALA, JSON.stringify(desks)); } catch (e) {} }
+const desks = JSON.parse(localStorage.getItem("nimogami_desks_" + SALA) || "{}");
+function saveDesks() { try { localStorage.setItem("nimogami_desks_" + SALA, JSON.stringify(desks)); } catch (e) {} }
 function myDeskKey() { return Object.keys(desks).find(k => desks[k] && desks[k].id === myId); }
 function pubDesk(key) { const d = desks[key] || { key, id: null }; if (mq && online) mq.publish(BASE + "/desk/" + key, JSON.stringify(d), { retain: true, qos: 1 }); }
 function onDesk(d) { if (!d || !d.key) return; const cur = desks[d.key]; if (cur && cur.t && d.t && d.t < cur.t) return; if (!d.id) delete desks[d.key]; else desks[d.key] = d; saveDesks(); }

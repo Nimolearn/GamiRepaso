@@ -1,6 +1,6 @@
 // Nimolearn · Recibe las respuestas del juego y las muestra en el Muro
-// Pegar en: Hoja "Nimolearn · Respuestas del repaso final" > Extensiones > Apps Script
-const HOJA_ID = '1EpUzR_nqWgNN6hj2w4qMmkMGMATtXUPwZ0-5qfvTRLU';
+// Pegar en: Hoja "Nimolearn Gamificación · Respuestas del repaso final" > Extensiones > Apps Script
+const HOJA_ID = '15X4wtjboCkj1qy801MjVSLibCrkVBsb-oVa-7LbQS-0';
 function hoja() { return SpreadsheetApp.openById(HOJA_ID).getSheets()[0]; }
 function limpia(v) { v = String(v == null ? '' : v).slice(0, 5000); return /^[=+\-@]/.test(v) ? "'" + v : v; }
 function doPost(e) {
