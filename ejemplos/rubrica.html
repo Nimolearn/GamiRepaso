@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rúbrica gamificada interactiva · Ingenieros del futuro</title>
+<link rel="stylesheet" href="estilo.css"></head>
+<body>
+<header><h1>🏅 Rúbrica gamificada · Ingenieros del futuro</h1><p>Rúbrica analítica interactiva · ejemplo para la Cuestión 2 (rúbricas e instrumentos)</p></header>
+<main>
+<div class="card">
+<p class="small">Úsala como autoevaluación o coevaluación: haz clic en el nivel alcanzado en cada criterio. Cada criterio en nivel Guardián o superior desbloquea su parte de la insignia del equipo.</p>
+<table id="rub"><tr><th>Criterio</th><th>🌱 Aprendiz (1)</th><th>🧭 Explorador (2)</th><th>🛡️ Guardián (3)</th><th>⭐ Leyenda (4)</th></tr></table>
+</div>
+<div class="card">
+<h2>Resultado</h2>
+<p style="font-size:2rem" id="ins" aria-live="polite">🔒 🔒 🔒</p>
+<p id="res" class="note" aria-live="polite">Elige un nivel en cada criterio.</p>
+</div>
+<footer>Ejemplo de recurso interactivo hecho en HTML. La versión estática está en Canva; esta permite marcar niveles y obtener feedback al momento.</footer>
+</main>
+<script>
+const crit=[
+ ['Explica el contenido con sus palabras','Nombra la idea principal con apoyo','Explica la idea con un ejemplo sencillo','Explica la idea, un ejemplo y una causa','Relaciona ideas, pone ejemplos propios y lo enseña a otro equipo','💡'],
+ ['Trabaja en su rol del equipo','Realiza su tarea con recordatorios','Cumple su rol y comparte su parte','Cumple su rol, ayuda y propone ideas','Coordina, ayuda a quien lo necesita y mejora el equipo','🤝'],
+ ['Presenta la evidencia','Presenta la evidencia con apoyo','Presenta una evidencia clara','Presenta una evidencia clara y ordenada','Presenta una evidencia creativa y la justifica','🎤']];
+const fb=['Pide un ejemplo a tu equipo y explícalo con tus palabras.','Revisa tu rol en la tarjeta y comparte tu parte antes de terminar.','Ordena tu evidencia: inicio, idea principal y conclusión.'];
+const rub=document.getElementById('rub'),elec=[0,0,0];
+crit.forEach((c,i)=>{const tr=document.createElement('tr');tr.innerHTML='<th>'+c[0]+'</th>'+c.slice(1,5).map((t,j)=>`<td class="sel" tabindex="0" data-i="${i}" data-n="${j+1}">${t}</td>`).join('');rub.appendChild(tr)});
+rub.querySelectorAll('td.sel').forEach(td=>{const f=()=>{const i=+td.dataset.i;elec[i]=+td.dataset.n;
+ rub.querySelectorAll(`td[data-i="${i}"]`).forEach(x=>x.classList.toggle('pick',x===td));
+ document.getElementById('ins').textContent=elec.map((n,k)=>n>=3?crit[k][5]:'🔒').join(' ');
+ const r=document.getElementById('res');
+ if(elec.includes(0)){r.textContent='Elige un nivel en cada criterio.';return}
+ const tot=elec.reduce((a,b)=>a+b,0),bajos=elec.map((n,k)=>n<3?fb[k]:null).filter(Boolean);
+ r.innerHTML=`<b>Puntuación:</b> ${tot} de 12 (${(tot/12*10).toFixed(1)}). `+(bajos.length?'<b>Siguiente paso:</b> '+bajos[0]:'<b>¡Insignia del equipo completa!</b> Reto opcional: enseña tu idea a otro equipo.')};
+ td.onclick=f;td.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});
+</script>
+</body></html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panel de la Misión 4 · semáforo interactivo</title>
+<link rel="stylesheet" href="estilo.css"></head>
+<body>
+<header><h1>🚦 Panel de la Misión 4</h1><p>Panel de seguimiento interactivo · ejemplo para la Cuestión 2 (seguimiento con datos)</p></header>
+<main>
+<div class="card">
+<h2>Reglas del semáforo</h2>
+<div class="grid">
+<div><span class="pill v">Verde</span> al día y más del 70 % de aciertos → reto legendario opcional.</div>
+<div><span class="pill a">Amarillo</span> un retraso o entre 50 y 70 % → feedback individual con un siguiente paso.</div>
+<div><span class="pill r">Rojo</span> dos retrasos, menos del 50 % o más de 5 días sin actividad → conversación breve y misión de rescate.</div>
+</div>
+</div>
+<div class="card">
+<h2>Datos del grupo</h2>
+<p class="small">Cambia los números y el estado se recalcula solo.</p>
+<table id="t"><tr><th>Estudiante</th><th>Misiones entregadas (de 4)</th><th>Aciertos (%)</th><th>Días sin actividad</th><th>Estado</th><th>Decisión</th></tr></table>
+<p><button class="btn" id="add">➕ Añadir estudiante</button></p>
+<p id="res" class="note" aria-live="polite"></p>
+</div>
+<footer>Ejemplo de recurso interactivo hecho en HTML. La misma lógica se puede hacer en una hoja de cálculo con formato condicional e incrustarla en Google Sites.</footer>
+</main>
+<script>
+const datos=[['Estudiante A',4,85,0],['Estudiante B',3,62,2],['Estudiante C',2,40,6]];
+const t=document.getElementById('t');
+function estado(e,a,d){const retrasos=4-e;
+ if(retrasos>=2||a<50||d>5)return['r','Rojo','Conversación breve y misión de rescate'];
+ if(retrasos===1||a<=70)return['a','Amarillo','Feedback individual con un siguiente paso'];
+ return['v','Verde','Reto legendario opcional']}
+function fila(d){const tr=document.createElement('tr');
+ tr.innerHTML=`<td><input type="text" value="${d[0]}" aria-label="Nombre"></td><td><input type="number" min="0" max="4" value="${d[1]}" aria-label="Misiones"></td><td><input type="number" min="0" max="100" value="${d[2]}" aria-label="Aciertos"></td><td><input type="number" min="0" value="${d[3]}" aria-label="Días"></td><td class="e"></td><td class="d"></td>`;
+ tr.querySelectorAll('input').forEach(i=>i.oninput=calc);t.appendChild(tr)}
+function calc(){const c={v:0,a:0,r:0};
+ t.querySelectorAll('tr').forEach((tr,i)=>{if(!i)return;const v=[...tr.querySelectorAll('input[type=number]')].map(x=>+x.value);
+  const [k,txt,dec]=estado(...v);c[k]++;tr.querySelector('.e').innerHTML=`<span class="pill ${k}">${txt}</span>`;tr.querySelector('.d').textContent=dec});
+ document.getElementById('res').innerHTML=`Resumen: <span class="pill v">${c.v} verde</span> <span class="pill a">${c.a} amarillo</span> <span class="pill r">${c.r} rojo</span>. Empieza por los rojos esta semana.`}
+datos.forEach(fila);calc();
+document.getElementById('add').onclick=()=>{fila(['Nuevo estudiante',4,75,0]);calc()};
+</script>
+</body></html>

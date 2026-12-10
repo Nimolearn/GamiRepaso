@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Misión 4 · El laboratorio · agenda visual interactiva</title>
+<link rel="stylesheet" href="estilo.css">
+<style>.paso{border:3px solid #ddd5f5;border-radius:14px;padding:12px;text-align:center;font-size:1.1rem}.paso.act{border-color:#2bb3a3;background:#e6faf6}.paso.hecho{opacity:.55}.paso b{display:block;font-size:2rem}#reloj{font-size:2.4rem;font-weight:800;text-align:center}</style></head>
+<body>
+<header><h1>🧭 Misión 4 · El laboratorio</h1><p>Agenda visual interactiva de la sesión · accesible (letra grande, pasos claros, tiempo visible)</p></header>
+<main>
+<div class="card"><div class="grid" id="pasos"></div>
+<p id="reloj" aria-live="polite">--:--</p>
+<p style="text-align:center"><button class="btn" id="go">▶️ Empezar paso</button> <button class="btn" id="next">⏭️ Siguiente paso</button></p>
+<p class="small" style="text-align:center">Suena un aviso suave al terminar cada paso. El temporizador ayuda a anticipar los cambios de actividad.</p></div>
+<div class="card"><h2>🎯 Producto esperado</h2><p>Una evidencia con 3 datos explicados.</p></div>
+<div class="card"><h2>✅ Autocomprobación</h2>
+<label><input type="checkbox" class="ac"> He usado tres datos.</label>
+<label><input type="checkbox" class="ac"> He explicado uno con mis palabras.</label>
+<label><input type="checkbox" class="ac"> He pedido o dado una ayuda.</label>
+<p id="acMsg" aria-live="polite"></p></div>
+<footer>Ejemplo de recurso interactivo hecho en HTML. La versión para imprimir está en Canva.</footer>
+</main>
+<script>
+const P=[['📢','1. Briefing',5,'Escucha la misión.'],['🔎','2. Investigación',15,'Busca 3 datos en las fichas.'],['🎨','3. Creación',20,'Haz una infografía o un audio.'],['🗣️','4. Puesta en común',10,'Compártelo con otro equipo.']];
+let actual=0,quedan=P[0][2]*60,tm=null;
+const cont=document.getElementById('pasos');
+function pintar(){cont.innerHTML=P.map((p,i)=>`<div class="paso ${i===actual?'act':''} ${i<actual?'hecho':''}"><b>${p[0]}</b>${p[1]}<br>${p[2]} min<br><span class="small">${p[3]}</span></div>`).join('');
+ const m=Math.floor(quedan/60),s=quedan%60;document.getElementById('reloj').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')}
+function beep(){try{const c=new AudioContext(),o=c.createOscillator();o.frequency.value=660;o.connect(c.destination);o.start();setTimeout(()=>o.stop(),300)}catch(e){}}
+document.getElementById('go').onclick=()=>{if(tm)return;tm=setInterval(()=>{quedan--;if(quedan<=0){clearInterval(tm);tm=null;quedan=0;beep()}pintar()},1000)};
+document.getElementById('next').onclick=()=>{clearInterval(tm);tm=null;if(actual<P.length-1)actual++;quedan=P[actual][2]*60;pintar()};
+document.querySelectorAll('.ac').forEach(c=>c.onchange=()=>{const n=[...document.querySelectorAll('.ac')].filter(x=>x.checked).length;
+ document.getElementById('acMsg').innerHTML=n===3?'<span class="pill v">¡Misión completada! 🏅</span>':`<span class="pill a">${n} de 3</span>`});
+pintar();
+</script>
+</body></html>

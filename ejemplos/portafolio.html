@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diario del explorador · Portafolio gamificado interactivo</title>
+<link rel="stylesheet" href="estilo.css"></head>
+<body>
+<header><h1>🧭 Diario del explorador</h1><p>Portafolio gamificado interactivo · ejemplo para la Cuestión 2 (evaluación formativa y portafolio)</p></header>
+<main>
+<div class="tabs" role="tablist">
+<button class="on" data-p="portada">🏠 Portada</button>
+<button data-p="entregas">📋 Qué entregar</button>
+<button data-p="mision">📎 Página de misión</button>
+<button data-p="rubrica">🏅 Rúbrica</button>
+<button data-p="evalua">🔁 Cómo se evalúa</button>
+</div>
+
+<section id="portada" class="panel on card">
+<h2>Portada</h2>
+<p><b>🧑‍🚀 Avatar:</b> <input type="text" id="avatar" value="Lía, exploradora" aria-label="Nombre del avatar"></p>
+<p><b>Progreso de la aventura:</b> <span id="progTxt"></span></p>
+<div class="bar"><i id="prog"></i></div>
+<p style="font-size:1.6rem" id="sellos" aria-live="polite"></p>
+<p class="note">El sello se gana al <b>reflexionar</b>, no al subir el archivo. Marca una misión como hecha solo cuando tenga evidencia y las tres respuestas de reflexión.</p>
+<div id="checks" class="grid"></div>
+</section>
+
+<section id="entregas" class="panel card">
+<h2>Qué tienes que entregar en cada misión</h2>
+<table><tr><th>Misión</th><th>Evidencia</th><th>Reflexión</th></tr>
+<tr><td>1 · Los seres vivos</td><td>Ficha de observación con foto</td><td rowspan="5">En cada entrada, las tres preguntas:<br>1. ¿Qué he aprendido?<br>2. ¿Qué me ha costado y cómo lo he resuelto?<br>3. ¿Qué haría distinto?</td></tr>
+<tr><td>2 · Las cadenas</td><td>Esquema de una cadena alimentaria</td></tr>
+<tr><td>3 · Los ecosistemas</td><td>Foto del mural del equipo</td></tr>
+<tr><td>4 · El laboratorio</td><td>Infografía o audio de 1 minuto</td></tr>
+<tr><td>5 · Mi mejor evidencia</td><td>Elegir una evidencia y explicar por qué</td></tr>
+</table>
+</section>
+
+<section id="mision" class="panel card">
+<h2>Página de misión · Misión 3 · Los ecosistemas</h2>
+<p><b>📎 Evidencia:</b> foto del mural del equipo <span class="small">(en Google Sites se inserta la imagen, el audio o el documento)</span></p>
+<label>¿Qué he aprendido?<textarea id="q1">Que si falta un eslabón, toda la cadena cambia.</textarea></label>
+<label>¿Qué me ha costado y cómo lo he resuelto?<textarea id="q2">Diferenciar consumidor y descomponedor; lo resolví con el glosario.</textarea></label>
+<label>¿Qué haría distinto?<textarea id="q3">Pondría un ejemplo de nuestro parque.</textarea></label>
+<button class="btn" id="sello">Pedir el sello de esta misión</button>
+<p id="selloMsg" aria-live="polite"></p>
+<div class="ok"><b>💬 Comentario del docente (semana 4):</b> «Muy buena reflexión. Siguiente paso: añade un dibujo de la cadena con el ejemplo del parque.»</div>
+</section>
+
+<section id="rubrica" class="panel card">
+<h2>Rúbrica del portafolio</h2>
+<p class="small">Haz clic en el nivel que corresponde en cada criterio. La rúbrica calcula la puntuación y te da el siguiente paso.</p>
+<table id="rub"><tr><th>Criterio</th><th>🌱 Aprendiz (1)</th><th>🧭 Explorador (2)</th><th>🛡️ Guardián (3)</th><th>⭐ Leyenda (4)</th></tr></table>
+<p id="rubRes" class="note" aria-live="polite">Elige un nivel en cada criterio.</p>
+</section>
+
+<section id="evalua" class="panel card">
+<h2>Cómo se evalúa</h2>
+<div class="grid">
+<div class="ok"><b>Autoevaluación</b><br>Al cerrar cada misión, con la rúbrica. Sirve para que el alumnado se autorregule.</div>
+<div class="ok"><b>Entre iguales</b><br>A mitad de la aventura, con «Dos estrellas y un deseo». No cuenta para la nota.</div>
+<div class="ok"><b>Revisión del docente</b><br>Cada dos semanas: un comentario con un siguiente paso concreto. El estudiante mejora la entrada.</div>
+<div class="note"><b>Nota final</b><br>Sale de la rúbrica del portafolio, no de los puntos del juego.</div>
+</div>
+<h2 style="margin-top:16px">Dos estrellas y un deseo</h2>
+<label>⭐ Algo que está muy bien: <input type="text" style="width:100%"></label>
+<label>⭐ Otra cosa que está muy bien: <input type="text" style="width:100%"></label>
+<label>🌠 Un deseo (una mejora concreta): <input type="text" style="width:100%"></label>
+</section>
+<footer>Ejemplo de recurso interactivo hecho en HTML. Se puede publicar en Google Sites (Insertar › Insertar código) o en cualquier web con enlace público.</footer>
+</main>
+<script>
+const K='diarioExplorador';
+const st=JSON.parse(localStorage.getItem(K)||'{"hechas":[true,true,true,false,false]}');
+const misiones=['Los seres vivos','Las cadenas','Los ecosistemas','El laboratorio','Mi mejor evidencia'];
+function save(){localStorage.setItem(K,JSON.stringify(st))}
+function pintar(){
+  const n=st.hechas.filter(Boolean).length;
+  document.getElementById('prog').style.width=(n*20)+'%';
+  document.getElementById('progTxt').textContent=n+' de 5 misiones';
+  document.getElementById('sellos').textContent=st.hechas.map(h=>h?'🏅':'▫️').join(' ')+'  ('+n+' de 5 sellos)';
+  document.getElementById('checks').innerHTML=misiones.map((m,i)=>`<label><input type="checkbox" data-i="${i}" ${st.hechas[i]?'checked':''}> Misión ${i+1} · ${m}</label>`).join('');
+  document.querySelectorAll('#checks input').forEach(c=>c.onchange=()=>{st.hechas[c.dataset.i]=c.checked;save();pintar()});
+}
+pintar();
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p));
+});
+document.getElementById('sello').onclick=()=>{
+  const vacias=['q1','q2','q3'].filter(id=>document.getElementById(id).value.trim().split(/\s+/).length<4);
+  const m=document.getElementById('selloMsg');
+  if(vacias.length){m.innerHTML='<span class="pill a">Aún no</span> Completa las tres preguntas con al menos una frase cada una.'}
+  else{st.hechas[2]=true;save();pintar();m.innerHTML='<span class="pill v">¡Sello conseguido! 🏅</span> Has reflexionado sobre tu evidencia.'}
+};
+const crit=[
+ ['Evidencias','Faltan entradas','Entradas completas','Completas y cuidadas','Completas, cuidadas y mejoradas tras el feedback'],
+ ['Reflexión','Describe lo que hizo','Dice qué aprendió','Explica qué le costó y cómo lo resolvió','Propone mejoras y las aplica'],
+ ['Uso del feedback','No lo usa','Lo lee','Aplica una mejora','Aplica mejoras y explica el cambio'],
+ ['Mejor evidencia','La elige sin justificar','La justifica con una razón','La justifica con criterios','La relaciona con su progreso']];
+const rub=document.getElementById('rub'),elec=[0,0,0,0];
+crit.forEach((c,i)=>{const tr=document.createElement('tr');tr.innerHTML='<th>'+c[0]+'</th>'+c.slice(1).map((t,j)=>`<td class="sel" tabindex="0" data-i="${i}" data-n="${j+1}">${t}</td>`).join('');rub.appendChild(tr)});
+rub.querySelectorAll('td.sel').forEach(td=>{const f=()=>{const i=+td.dataset.i;elec[i]=+td.dataset.n;
+ rub.querySelectorAll(`td[data-i="${i}"]`).forEach(x=>x.classList.toggle('pick',x===td));
+ const r=document.getElementById('rubRes');
+ if(elec.includes(0)){r.textContent='Elige un nivel en cada criterio.';return}
+ const tot=elec.reduce((a,b)=>a+b,0),nota=(tot/16*10).toFixed(1),min=elec.indexOf(Math.min(...elec));
+ const paso=elec[min]<4?`en «${crit[min][0]}», llega a: ${crit[min][elec[min]+1].toLowerCase()}.`:'¡Nivel Leyenda en todo! Ayuda a un compañero con su portafolio.';
+ r.innerHTML=`<b>Puntuación:</b> ${tot} de 16 · <b>Nota:</b> ${nota} · <b>Siguiente paso:</b> ${paso}`};
+ td.onclick=f;td.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});
+</script>
+</body></html>
