@@ -69,7 +69,7 @@ const WORLDS = [
       title: "Termina en cinco minutos",
       text: "En la gamificación de Matemáticas de 5.º, Hugo (altas capacidades) termina todas las misiones en cinco minutos y luego molesta. La profe le da más fichas iguales para tenerlo ocupado. ¿Qué harías tú?",
       options: [
-        { t: "Darle el doble de misiones para que sume más puntos.", ok: false, fb: "Más cantidad no es más reto. Es la típica «capa de pintura» que desmotiva." },
+        { t: "Darle el doble de misiones para que sume más puntos.", ok: false, fb: "Más cantidad no es más reto. Es la típica \u0022capa de pintura\u0022 que desmotiva." },
         { t: "Ofrecerle misiones de enriquecimiento con más profundidad y complejidad (problemas abiertos, retos creativos o diseñar un reto para la clase), ligadas a sus intereses.", ok: true, fb: "¡Eso es! Enriquecimiento = más profundidad y complejidad, no más cantidad. Y si diseña retos para otros, trabaja también lo social." },
         { t: "Ponerle de ayudante para corregir a los demás todo el trimestre.", ok: false, fb: "Ayudar a veces está bien, pero no puede sustituir a su propio reto de aprendizaje." },
         { t: "Dejarle leer lo que quiera mientras los demás terminan.", ok: false, fb: "Sin reto ni seguimiento, se pierde la oportunidad de que siga aprendiendo." }
@@ -101,9 +101,9 @@ const WORLDS = [
       fb: "Del perfil al objetivo, del objetivo al reto, y de ahí a la evaluación, el feedback y la reflexión. Así el reto no es solo decoración." },
     { id: "2d", type: "abierta", npc: "Granjera Eva", look: 7, pos: [15, 10],
       title: "Del caso a una adaptación",
-      text: "CASO: En tu aula hay una alumna con altas capacidades que solo participa si hay ranking y puntos. Cuando no gana, se desconecta y dice que el juego «es para pequeños».",
+      text: "CASO: En tu aula hay una alumna con altas capacidades que solo participa si hay ranking y puntos. Cuando no gana, se desconecta y dice que el juego \u0022es para pequeños\u0022.",
       prompt: "Escribe UNA adaptación concreta para tu gamificación y explica por qué ayuda a esta alumna.",
-      modelo: "Ejemplo: sustituir parte del ranking por misiones de elección con distintos niveles de complejidad y una insignia de «investigadora» que se gana al proponer una solución alternativa. Así se apoya la motivación intrínseca (reto y autonomía) y no solo la recompensa externa.",
+      modelo: "Ejemplo: sustituir parte del ranking por misiones de elección con distintos niveles de complejidad y una insignia de \u0022investigadora\u0022 que se gana al proponer una solución alternativa. Así se apoya la motivación intrínseca (reto y autonomía) y no solo la recompensa externa.",
       checklist: ["Mi adaptación es concreta (se podría hacer mañana en clase)", "Apunta a la motivación intrínseca, no solo a los puntos", "Está ligada al problema del caso"] },
     { id: "2e", type: "recurso", npc: "Cofre de recursos", look: 8, pos: [10, 7],
       title: "Programas de enriquecimiento",
@@ -136,7 +136,7 @@ const WORLDS = [
         "Coevaluación: docente y alumnado definen juntos los parámetros de evaluación."
       ] },
       wrong: [2],
-      fb: "La heteroevaluación la hacen agentes externos a quien es evaluado (docentes, familias...). Ojo: en este tema, «coevaluación» es docente y alumnado definiendo juntos los criterios." },
+      fb: "La heteroevaluación la hacen agentes externos a quien es evaluado (docentes, familias...). Ojo: en este tema, \u0022coevaluación\u0022 es docente y alumnado definiendo juntos los criterios." },
     { id: "3b", type: "clasifica", npc: "Archivero Leo", look: 10, pos: [15, 4],
       title: "Momento y finalidad",
       text: "Clasifica cada acción de una gamificación según su finalidad.",
@@ -152,7 +152,7 @@ const WORLDS = [
       fb: "Diagnóstica = de dónde partimos. Formativa = reforzar y ajustar durante el proceso (la clave en gamificación). Sumativa = resultado final frente a los objetivos." },
     { id: "3c", type: "situacion", npc: "Profe Sergio", look: 2, pos: [4, 10],
       title: "Puntos o evaluación gamificada",
-      text: "Sergio dice: «En mi gamificación, la nota final es la suma de puntos y ya está». Su compañera le propone otra cosa. ¿Qué idea del tema le falta a Sergio?",
+      text: "Sergio dice: \u0022En mi gamificación, la nota final es la suma de puntos y ya está\u0022. Su compañera le propone otra cosa. ¿Qué idea del tema le falta a Sergio?",
       options: [
         { t: "Que hay que dar todavía más puntos para que se motiven.", ok: false, fb: "El problema no es la cantidad de puntos, sino qué evidencian." },
         { t: "Que no es lo mismo evaluar CON la gamificación (puntos = superación) que gamificar la EVALUACIÓN, y que los puntos deben estar ligados a criterios y evidencias de aprendizaje.", ok: true, fb: "¡Exacto! El tema distingue las dos cosas. Y en ambos casos, la evaluación no puede ser una capa decorativa: debe recoger evidencias reales." },
@@ -163,7 +163,7 @@ const WORLDS = [
       title: "Un portafolio que no es archivador",
       text: "Ana pide a su clase un portafolio digital en Canva. Al final, todos han subido fotos de sus trabajos, pero nadie explica nada. ¿Qué le falta?",
       options: [
-        { t: "Un diseño más bonito, con más plantillas.", ok: false, fb: "«Menos es más». El diseño no es el problema." },
+        { t: "Un diseño más bonito, con más plantillas.", ok: false, fb: "\u0022Menos es más\u0022. El diseño no es el problema." },
         { t: "La reflexión sobre cada evidencia (qué aprendí, qué me costó, qué mejoraría), con revisiones periódicas y acompañamiento del docente.", ok: true, fb: "¡Sí! Sin reflexión, un portafolio es solo un archivador. Revisión periódica, acompañamiento en cada fase y reflexión sobre el progreso." },
         { t: "Pedir más evidencias, al menos veinte.", ok: false, fb: "Más evidencias sin reflexión siguen sin contar cómo se aprende." },
         { t: "Ponerle nota solo al final del curso.", ok: false, fb: "El portafolio brilla como herramienta formativa durante el proceso." }
@@ -203,7 +203,7 @@ const WORLDS = [
         "Nivel 1: empieza a usar el color para destacar alguna parte del mural."
       ] },
       wrong: [2],
-      fb: "Redacción positiva: los niveles se escriben en lo que SÍ se logra y de forma constructiva, cuidando la autoestima. «Feos» y «mal hecho» no dicen cómo mejorar." },
+      fb: "Redacción positiva: los niveles se escriben en lo que SÍ se logra y de forma constructiva, cuidando la autoestima. \u0022Feos\u0022 y \u0022mal hecho\u0022 no dicen cómo mejorar." },
     { id: "4c", type: "ordena", npc: "Pescador Teo", look: 4, pos: [4, 10],
       title: "Feedback entre iguales",
       text: "Ordena las preguntas guía para dar feedback a un compañero, tal como las propone el tema.",
@@ -217,9 +217,9 @@ const WORLDS = [
       fb: "Primero lo positivo, luego qué y por qué mejorar, y al final cómo hacerlo. Y recuerda (Wiliam): la evaluación entre pares, mejor con fines formativos, no para poner la nota." },
     { id: "4d", type: "abierta", npc: "Espíritu del lago", look: 9, pos: [15, 10],
       title: "Tu lista de cotejo gamificada",
-      text: "CASO: En 6.º de Primaria trabajan la acentuación con «El Principito». Quieres una lista de cotejo que, en vez de nota, dé niveles e insignias.",
+      text: "CASO: En 6.º de Primaria trabajan la acentuación con \u0022El Principito\u0022. Quieres una lista de cotejo que, en vez de nota, dé niveles e insignias.",
       prompt: "Escribe DOS ítems de la lista de cotejo (observables, de sí o no) y la insignia que se gana al cumplirlos.",
-      modelo: "Ejemplo: «Acentúa bien las palabras agudas terminadas en vocal, n o s» (sí/no). «Explica la regla que ha usado en cada tilde» (sí/no). Con los dos: insignia «Guardián del asteroide B-612».",
+      modelo: "Ejemplo: \u0022Acentúa bien las palabras agudas terminadas en vocal, n o s\u0022 (sí/no). \u0022Explica la regla que ha usado en cada tilde\u0022 (sí/no). Con los dos: insignia \u0022Guardián del asteroide B-612\u0022.",
       checklist: ["Mis ítems se pueden observar y contestar con sí o no", "No hay ambigüedad en cómo están escritos", "La insignia está ligada a lo que se aprende, no solo a terminar"] },
     { id: "4e", type: "recurso", npc: "Cofre de recursos", look: 8, pos: [10, 7],
       title: "CoRubrics",
@@ -246,9 +246,9 @@ const WORLDS = [
       title: "Un prompt con fallo",
       text: "Bea ha escrito los elementos de un buen prompt, pero uno está mal. Toca el incorrecto.",
       doc: { title: "Elementos de un buen prompt", lines: [
-        "Rol: «Actúa como un profesor de Matemáticas de Primaria».",
-        "Objetivo y destinatarios: «Explica las fracciones a un grupo de 3.º con dos alumnos con TDAH».",
-        "Contexto y límites: «En cinco pasos cortos, con un ejemplo de pizza y sin tecnicismos».",
+        "Rol: \u0022Actúa como un profesor de Matemáticas de Primaria\u0022.",
+        "Objetivo y destinatarios: \u0022Explica las fracciones a un grupo de 3.º con dos alumnos con TDAH\u0022.",
+        "Contexto y límites: \u0022En cinco pasos cortos, con un ejemplo de pizza y sin tecnicismos\u0022.",
         "Lo mejor es no dar contexto: así la IA es más creativa y acierta más."
       ] },
       wrong: [3],
@@ -270,7 +270,7 @@ const WORLDS = [
       title: "Tu prompt para la diversidad",
       text: "CASO: Necesitas tres versiones de un mismo reto de lectura para 4.º de ESO: una para un alumno con discapacidad visual leve, otra para el grupo y otra de enriquecimiento para una alumna con altas capacidades.",
       prompt: "Escribe el prompt que le darías a la IA, con rol, objetivo, para quién, contexto y límites.",
-      modelo: "Ejemplo: «Actúa como profesor de Lengua de 4.º de ESO. Crea tres versiones de un reto de comprensión sobre un texto de Bécquer: una con letra grande, alto contraste y apoyo en audio; otra estándar; y otra de enriquecimiento con una pregunta de análisis crítico. Máximo 5 preguntas por versión, con la respuesta y un feedback breve. Lenguaje claro y sin tecnicismos».",
+      modelo: "Ejemplo: \u0022Actúa como profesor de Lengua de 4.º de ESO. Crea tres versiones de un reto de comprensión sobre un texto de Bécquer: una con letra grande, alto contraste y apoyo en audio; otra estándar; y otra de enriquecimiento con una pregunta de análisis crítico. Máximo 5 preguntas por versión, con la respuesta y un feedback breve. Lenguaje claro y sin tecnicismos\u0022.",
       checklist: ["Tiene rol y objetivo", "Dice para quién es (con sus necesidades)", "Pone contexto y límites (extensión, formato)"] },
     { id: "5d", type: "situacion", npc: "Profe Iván", look: 7, pos: [15, 10],
       title: "Un Genially poco accesible",
@@ -328,7 +328,7 @@ const WORLDS = [
       fb: "Players = quién juega. Mechanics = reglas. Components = elementos visibles (puntos, insignias, tableros). Behaviors = conductas que queremos fomentar." },
     { id: "6c", type: "situacion", npc: "Pescador Ulises", look: 4, pos: [4, 10],
       title: "La retracción",
-      text: "En una gamificación, Lucas no entregó la misión de la semana y pierde temporalmente su carta de «comodín». ¿Qué mecánica es y cuándo es formativa?",
+      text: "En una gamificación, Lucas no entregó la misión de la semana y pierde temporalmente su carta de \u0022comodín\u0022. ¿Qué mecánica es y cuándo es formativa?",
       options: [
         { t: "Es un castigo; nunca debería usarse.", ok: false, fb: "Bien diseñada, no es castigo: es un retroceso controlado que se puede recuperar." },
         { t: "Es la retracción: un retroceso controlado que es formativo si se puede recuperar con esfuerzo y ayuda a la autorregulación y la responsabilidad.", ok: true, fb: "¡Exacto! La retracción refuerza conductas y anima a recuperar lo perdido, en un entorno seguro para el error." },
@@ -351,7 +351,7 @@ const WORLDS = [
         { label: "Gamification Model Canvas (PDF)", url: "https://gecon.es/wp-content/uploads/2016/04/gamification_model_canvas_v02.pdf" },
         { label: "Superhéroes al rescate de las abejas (Infantil)", url: "https://view.genially.com/5e91fe940a072f0d964fbc8c/presentationsuperheroes-al-rescate-de-las-abejas" }
       ],
-      prompt: "Elige un área curricular y escribe en una frase qué pondrías en el bloque «Behaviors» y en el bloque «Simplicity» de tu Canvas.",
+      prompt: "Elige un área curricular y escribe en una frase qué pondrías en el bloque \u0022Behaviors\u0022 y en el bloque \u0022Simplicity\u0022 de tu Canvas.",
       modelo: "Ejemplo (Inglés, 5.º): Behaviors: que hablen en inglés durante las misiones de equipo. Simplicity: reglas en una sola tarjeta con iconos, para que nadie se pierda." }
   ]
 },
@@ -386,7 +386,7 @@ const WORLDS = [
       ] },
     { id: "7c", type: "situacion", npc: "Robot IA", look: 11, pos: [4, 10],
       title: "El agente de evaluación",
-      text: "Has creado en Copilot un «Mentor de evaluación gamificada». Te devuelve un feedback que menciona un error que el alumno NO cometió. ¿Qué haces?",
+      text: "Has creado en Copilot un \u0022Mentor de evaluación gamificada\u0022. Te devuelve un feedback que menciona un error que el alumno NO cometió. ¿Qué haces?",
       options: [
         { t: "Lo envío igual: la IA sabe más que yo.", ok: false, fb: "La decisión final es docente. La IA puede equivocarse o inventar." },
         { t: "Reviso el feedback con la evidencia real, lo corrijo y ajusto las instrucciones del agente (crear, probar, revisar, ajustar).", ok: true, fb: "¡Eso es! Supervisión docente y ciclo de mejora del agente. La IA apoya, no sustituye el juicio profesional." },
@@ -406,7 +406,7 @@ const WORLDS = [
       title: "Instrucciones para tu agente",
       text: "CASO: Quieres un agente de IA (Copilot o Gemini Gems) que te ayude a dar feedback a las misiones de tu gamificación.",
       prompt: "Escribe sus instrucciones con los seis elementos: función, tarea, contexto, criterios, formato y límites.",
-      modelo: "Ejemplo: «Eres un asistente de evaluación educativa y gamificación (función). Analiza la evidencia del estudiante y propón feedback (tarea). Son misiones de una gamificación de 2.º de ESO (contexto). Usa solo la rúbrica que te doy (criterios). Responde en fortalezas, mejoras y próximo reto (formato). No inventes evidencias ni pongas nota (límites)».",
+      modelo: "Ejemplo: \u0022Eres un asistente de evaluación educativa y gamificación (función). Analiza la evidencia del estudiante y propón feedback (tarea). Son misiones de una gamificación de 2.º de ESO (contexto). Usa solo la rúbrica que te doy (criterios). Responde en fortalezas, mejoras y próximo reto (formato). No inventes evidencias ni pongas nota (límites)\u0022.",
       checklist: ["Tiene los seis elementos", "Usa solo los criterios o la rúbrica del docente", "Deja claro qué NO debe hacer"] }
   ]
 },
@@ -429,7 +429,7 @@ const WORLDS = [
       fb: "Del alumnado a los objetivos, a las mecánicas y la narrativa, y de ahí a herramientas y feedback. Sin olvidar la flexibilidad, la evaluación integrada y la formación del profesorado." },
     { id: "8b", type: "situacion", npc: "Reina Alba", look: 3, pos: [15, 4],
       title: "Insignias que funcionan",
-      text: "En un estudio con alumnado de Ingeniería, quienes recibían insignias (virtuales o en 3D) por sacar más de un 9 tenían menos abandono. Un compañero concluye: «Pues pongo insignias y ya está». ¿Qué le respondes?",
+      text: "En un estudio con alumnado de Ingeniería, quienes recibían insignias (virtuales o en 3D) por sacar más de un 9 tenían menos abandono. Un compañero concluye: \u0022Pues pongo insignias y ya está\u0022. ¿Qué le respondes?",
       options: [
         { t: "Que tiene razón: las insignias por sí solas lo arreglan todo.", ok: false, fb: "En los casos de éxito las insignias estaban ligadas a logros concretos y a feedback inmediato." },
         { t: "Que funcionan cuando están ligadas a logros de aprendizaje claros, con feedback inmediato y dentro de un diseño coherente con los objetivos.", ok: true, fb: "¡Sí! No importa tanto si son virtuales o físicas: importa qué reconocen y cómo se integran en la evaluación." },
@@ -441,10 +441,10 @@ const WORLDS = [
       text: "Clasifica cada caso real del tema en su etapa educativa.",
       cats: ["Infantil", "Primaria", "Secundaria", "Universidad"],
       items: [
-        { t: "«Somos Artistas»: recuperar los colores con Hervé Tullet", c: 0 },
-        { t: "«Superhéroes al rescate de las abejas»", c: 0 },
+        { t: "\u0022Somos Artistas\u0022: recuperar los colores con Hervé Tullet", c: 0 },
+        { t: "\u0022Superhéroes al rescate de las abejas\u0022", c: 0 },
         { t: "Matechallenge: duelos de cálculo mental por parejas", c: 1 },
-        { t: "«Las aventuras de Sherlock ORT», pequeños detectives de errores", c: 1 },
+        { t: "\u0022Las aventuras de Sherlock ORT\u0022, pequeños detectives de errores", c: 1 },
         { t: "Proyecto FERD: narrativa de aventuras con Classroom y Kahoot", c: 2 },
         { t: "ESDLA en cuatro materias a la vez", c: 2 },
         { t: "Insignias impresas en 3D en Bases de Datos", c: 3 },
@@ -453,7 +453,7 @@ const WORLDS = [
       fb: "Hay gamificación de éxito en todas las etapas. Lo común: evaluación integrada en la narrativa y feedback inmediato." },
     { id: "8d", type: "situacion", npc: "Maestra Elena", look: 7, pos: [15, 10],
       title: "Evaluar en Infantil",
-      text: "En «Somos Artistas» (Infantil), ¿cómo se evalúa mejor el progreso de los niños y niñas?",
+      text: "En \u0022Somos Artistas\u0022 (Infantil), ¿cómo se evalúa mejor el progreso de los niños y niñas?",
       options: [
         { t: "Con una ficha final puntuada de 0 a 10.", ok: false, fb: "En Infantil importa el proceso más que la precisión del resultado." },
         { t: "Con observación del proceso creativo y de la participación, priorizando la experimentación y la expresión por encima del resultado.", ok: true, fb: "¡Eso es! Observación del proceso, participación y expresión, y ajustar las experiencias según cómo responden." },
@@ -486,7 +486,7 @@ const EXAM = {
   a: "Cuestión 1 · explica el concepto, propón cómo lo aplicarías en la gamificación y justifícalo",
   b: "Cuestión 2 · elige una herramienta digital y describe el recurso que crearías (y cómo lo usarías para dar feedback o decidir)",
   crit: ["Defino bien el concepto que me piden", "Respondo a todo lo que pide cada cuestión, en orden", "Propongo medidas concretas y coherentes con el caso", "Justifico cada decisión (qué barrera quita, qué mejora)", "Nombro la herramienta digital y por qué la elijo", "El recurso está completo (criterios, niveles, preguntas, evidencias...)", "Explico cómo usaría el recurso para dar feedback o tomar decisiones", "Recuerdo dar la URL pública y una captura", "Me ajusto a 2 caras por caso", "Cuido la ortografía y la redacción (restan puntos)"],
-  aviso: "En el examen: 2 casos prácticos de 5 puntos. Cuestión 1 (2 p): explicar y justificar. Cuestión 2 (3 p): «selecciona una herramienta digital y crea…» un recurso con su URL pública y una captura. Libro abierto, 2 caras por caso. Las faltas de ortografía restan."
+  aviso: "En el examen: 2 casos prácticos de 5 puntos. Cuestión 1 (2 p): explicar y justificar. Cuestión 2 (3 p): \u0022selecciona una herramienta digital y crea…\u0022 un recurso con su URL pública y una captura. Libro abierto, 2 caras por caso. Las faltas de ortografía restan."
 };
 
 // Banco de situaciones para practicar (inventadas, con el formato del examen: C1 explicar, C2 crear un recurso)
@@ -498,31 +498,31 @@ const EXAM_CASES = [
   "Usas cuestionarios digitales pero solo miras la media, y la IA te da preguntas genéricas. C1: explica los elementos de un buen prompt educativo y dos riesgos de la IA en la evaluación. C2: con una herramienta de IA, crea un asistente que genere 5 preguntas con su feedback.",
   "Es tu primera gamificación y quieres que dure todo el curso con muchas cartas y ranking. C1: da tres recomendaciones (objetivos, temporalización, seguimiento) y explica por qué los componentes no bastan. C2: con una herramienta digital, crea el Gamification Model Canvas de una gamificación breve.",
   "Descubres tarde que varios estudiantes llevaban semanas sin avanzar en el juego. C1: explica para qué sirve la analítica del aprendizaje y dos estrategias formativas rápidas. C2: con una herramienta digital, crea un panel de seguimiento con semáforo y tres indicadores.",
-  "Tu claustro cree que la gamificación «es solo diversión». C1: explica dos elementos de las experiencias de éxito y cómo cambia la evaluación entre Infantil y Secundaria. C2: con una herramienta digital, crea un mapa de logros desbloqueables ligados a evidencias.",
+  "Tu claustro cree que la gamificación \u0022es solo diversión\u0022. C1: explica dos elementos de las experiencias de éxito y cómo cambia la evaluación entre Infantil y Secundaria. C2: con una herramienta digital, crea un mapa de logros desbloqueables ligados a evidencias.",
   "Hay un alumno con TEA y dos alumnas con TDAH, y varios se desconectan a mitad de sesión. C1: propón dos mecánicas que favorezcan la autorregulación y justifícalas. C2: con una herramienta digital, crea una agenda visual de misión con autocomprobación final.",
   "Tus equipos trabajan en misiones cooperativas, pero siempre hablan los mismos. C1: explica dos estrategias para que todos participen y cómo evaluarías la aportación individual. C2: con una herramienta digital, crea tres tarjetas de reto con distinta forma de resolverlo y su criterio de logro."
 ];
 
 // Habitantes con dudas rápidas (verdadero/falso). 2 por mundo.
 const QUICK = {
-  1: [ { q: "«El DUA consiste en hacer adaptaciones individuales cuando un alumno ya tiene dificultades.»", a: false, fb: "El DUA se diseña desde el inicio para todos, quitando barreras antes de que aparezcan." },
-       { q: "«Las altas capacidades forman parte del alumnado ACNEAE.»", a: true, fb: "Sí: necesidad específica de apoyo educativo, como el retraso madurativo o la incorporación tardía." } ],
-  2: [ { q: "«Para un alumno con altas capacidades, la mejor adaptación es darle más ejercicios del mismo tipo.»", a: false, fb: "Enriquecimiento = más profundidad y complejidad, no más cantidad." },
-       { q: "«Una gamificación solo con puntos y ranking puede generar participación condicional en altas capacidades.»", a: true, fb: "Solo participan si hay recompensa. Mejor reto, autonomía y motivación intrínseca." } ],
-  3: [ { q: "«En gamificación, la evaluación formativa es la pieza clave.»", a: true, fb: "Recoge información durante el proceso, da feedback y permite ajustar retos." },
-       { q: "«Un portafolio digital sin reflexión ya es una buena evaluación.»", a: false, fb: "Sin reflexión es solo un archivador de trabajos." } ],
-  4: [ { q: "«La lista de cotejo sirve para graduar la calidad en cuatro niveles.»", a: false, fb: "Eso es la rúbrica. La lista de cotejo comprueba si algo está o no está." },
-       { q: "«Wiliam recomienda no usar la evaluación entre pares con fines sumativos.»", a: true, fb: "Podría convertirse en un concurso de popularidad." } ],
-  5: [ { q: "«Plickers permite evaluar aunque el alumnado no tenga dispositivos.»", a: true, fb: "Usan tarjetas de papel y el docente las escanea con su móvil." },
-       { q: "«Un buen prompt es corto y sin contexto, para no limitar a la IA.»", a: false, fb: "Rol, objetivo, para quién, contexto y límites: así la respuesta se ajusta." } ],
-  6: [ { q: "«Si es tu primera gamificación, mejor algo corto como un escape room.»", a: true, fb: "Temporalización acorde a tu experiencia." },
-       { q: "«Cuantos más componentes tenga una gamificación, más participa el alumnado.»", a: false, fb: "Su mera presencia no garantiza la participación: deben tener sentido." } ],
-  7: [ { q: "«Un pase de salida es una tarea breve al final de clase, sin calificación.»", a: true, fb: "Sirve para comprobar el aprendizaje y detectar confusiones." },
-       { q: "«Si un agente de IA da feedback, el docente ya no necesita revisarlo.»", a: false, fb: "La decisión final sigue siendo docente: la IA puede equivocarse." } ],
-  8: [ { q: "«En los casos de éxito, la evaluación estaba integrada en la narrativa del juego.»", a: true, fb: "Los logros desbloqueaban partes de la historia y había feedback inmediato." },
-       { q: "«Las insignias impresas en 3D funcionaron mucho mejor que las virtuales.»", a: false, fb: "No hubo diferencias importantes: ambas mejoraron motivación y rendimiento." } ],
-  9: [ { q: "«En el examen, si nombras conceptos pero no los aplicas al caso, sacas la máxima nota.»", a: false, fb: "Hay que relacionar cada concepto con el caso y dar ejemplos concretos." },
-       { q: "«Es buena idea justificar cada decisión con el tema del que sale.»", a: true, fb: "Así demuestras que sabes por qué lo haces, no solo qué haces." } ]
+  1: [ { q: "\u0022El DUA consiste en hacer adaptaciones individuales cuando un alumno ya tiene dificultades.\u0022", a: false, fb: "El DUA se diseña desde el inicio para todos, quitando barreras antes de que aparezcan." },
+       { q: "\u0022Las altas capacidades forman parte del alumnado ACNEAE.\u0022", a: true, fb: "Sí: necesidad específica de apoyo educativo, como el retraso madurativo o la incorporación tardía." } ],
+  2: [ { q: "\u0022Para un alumno con altas capacidades, la mejor adaptación es darle más ejercicios del mismo tipo.\u0022", a: false, fb: "Enriquecimiento = más profundidad y complejidad, no más cantidad." },
+       { q: "\u0022Una gamificación solo con puntos y ranking puede generar participación condicional en altas capacidades.\u0022", a: true, fb: "Solo participan si hay recompensa. Mejor reto, autonomía y motivación intrínseca." } ],
+  3: [ { q: "\u0022En gamificación, la evaluación formativa es la pieza clave.\u0022", a: true, fb: "Recoge información durante el proceso, da feedback y permite ajustar retos." },
+       { q: "\u0022Un portafolio digital sin reflexión ya es una buena evaluación.\u0022", a: false, fb: "Sin reflexión es solo un archivador de trabajos." } ],
+  4: [ { q: "\u0022La lista de cotejo sirve para graduar la calidad en cuatro niveles.\u0022", a: false, fb: "Eso es la rúbrica. La lista de cotejo comprueba si algo está o no está." },
+       { q: "\u0022Wiliam recomienda no usar la evaluación entre pares con fines sumativos.\u0022", a: true, fb: "Podría convertirse en un concurso de popularidad." } ],
+  5: [ { q: "\u0022Plickers permite evaluar aunque el alumnado no tenga dispositivos.\u0022", a: true, fb: "Usan tarjetas de papel y el docente las escanea con su móvil." },
+       { q: "\u0022Un buen prompt es corto y sin contexto, para no limitar a la IA.\u0022", a: false, fb: "Rol, objetivo, para quién, contexto y límites: así la respuesta se ajusta." } ],
+  6: [ { q: "\u0022Si es tu primera gamificación, mejor algo corto como un escape room.\u0022", a: true, fb: "Temporalización acorde a tu experiencia." },
+       { q: "\u0022Cuantos más componentes tenga una gamificación, más participa el alumnado.\u0022", a: false, fb: "Su mera presencia no garantiza la participación: deben tener sentido." } ],
+  7: [ { q: "\u0022Un pase de salida es una tarea breve al final de clase, sin calificación.\u0022", a: true, fb: "Sirve para comprobar el aprendizaje y detectar confusiones." },
+       { q: "\u0022Si un agente de IA da feedback, el docente ya no necesita revisarlo.\u0022", a: false, fb: "La decisión final sigue siendo docente: la IA puede equivocarse." } ],
+  8: [ { q: "\u0022En los casos de éxito, la evaluación estaba integrada en la narrativa del juego.\u0022", a: true, fb: "Los logros desbloqueaban partes de la historia y había feedback inmediato." },
+       { q: "\u0022Las insignias impresas en 3D funcionaron mucho mejor que las virtuales.\u0022", a: false, fb: "No hubo diferencias importantes: ambas mejoraron motivación y rendimiento." } ],
+  9: [ { q: "\u0022En el examen, si nombras conceptos pero no los aplicas al caso, sacas la máxima nota.\u0022", a: false, fb: "Hay que relacionar cada concepto con el caso y dar ejemplos concretos." },
+       { q: "\u0022Es buena idea justificar cada decisión con el tema del que sale.\u0022", a: true, fb: "Así demuestras que sabes por qué lo haces, no solo qué haces." } ]
 };
 
 // Tienda de atuendos. El primero es gratis.
@@ -542,9 +542,9 @@ const SKINS = [
 // Letreros 🪧: 6 ideas clave por tema
 const TEMA_RESUMEN = {
   1: { t: "DUA e inclusión en la gamificación", ideas: ["El DUA diseña desde el inicio para todo el alumnado: quita barreras, no rebaja objetivos.", "Tres principios: implicación (¿por qué?), representación (¿qué?) y acción y expresión (¿cómo?).", "El DUA 3.0 suma identidad, interdependencia, juego y aprendizaje colectivo, y mira los sesgos como barreras.", "ACNEAE incluye NEE, altas capacidades, incorporación tardía, vulnerabilidad...; ACNEE, discapacidad o trastornos graves.", "La gamificación complementa ABP, cooperativo, ABR, flipped o escape room, con retos ajustados a cada perfil.", "Estrategias: roles según fortalezas, agrupamientos flexibles, tutoría entre iguales, TIC y espacios flexibles."] },
-  2: { t: "Gamificación y altas capacidades", ideas: ["Altas capacidades: superdotación (global), talento (un área) y precocidad (desarrollo temprano).", "Necesitan retos auténticos: ritmo rápido, ideas complejas, creatividad y alta sensibilidad emocional.", "La gamificación ayuda si es reto de verdad; si es «capa de pintura», desmotiva.", "Riesgo: participación condicional por puntos y ranking. Mejor motivación intrínseca y autonomía.", "Medidas: aceleración, flexibilización y enriquecimiento (más profundidad, no más cantidad).", "Evaluación flexible (DUA): elegir formato, más exigencia intelectual y valorar proceso y resultado."] },
+  2: { t: "Gamificación y altas capacidades", ideas: ["Altas capacidades: superdotación (global), talento (un área) y precocidad (desarrollo temprano).", "Necesitan retos auténticos: ritmo rápido, ideas complejas, creatividad y alta sensibilidad emocional.", "La gamificación ayuda si es reto de verdad; si es \u0022capa de pintura\u0022, desmotiva.", "Riesgo: participación condicional por puntos y ranking. Mejor motivación intrínseca y autonomía.", "Medidas: aceleración, flexibilización y enriquecimiento (más profundidad, no más cantidad).", "Evaluación flexible (DUA): elegir formato, más exigencia intelectual y valorar proceso y resultado."] },
   3: { t: "Tipos de evaluación y portafolio", ideas: ["Por momento: inicial, continua y final. Por finalidad: diagnóstica, formativa y sumativa.", "Por agente: autoevaluación, entre iguales, coevaluación y heteroevaluación.", "No es lo mismo evaluar CON la gamificación que gamificar la EVALUACIÓN.", "La evaluación formativa es la pieza clave: feedback continuo, pistas y ajustes (barra de progreso, medallas).", "El portafolio recoge evidencias Y reflexión; sin reflexión es solo un archivador.", "E-portafolio: elegir plataforma, objetivos, elementos de juego, probar, ajustar y compartir."] },
-  4: { t: "Rúbricas, listas de cotejo y pares", ideas: ["Rúbrica holística (el todo) frente a analítica (criterio a criterio, más detalle).", "Buena rúbrica: criterios jerarquizados, niveles graduados, indicadores, redacción positiva y diseño colaborativo.", "Lista de cotejo: sí o no, rápida y objetiva; se puede gamificar con niveles e insignias en vez de nota.", "«Más feedback y menos notas» (Morales y Fernández).", "Evaluación entre pares con preguntas guía: qué está bien, qué mejorar, por qué, cómo y qué recomiendas.", "Técnicas: dos estrellas y un deseo, pregunta a tres antes que a mí, yo-tú-nosotros, clasificación de errores."] },
+  4: { t: "Rúbricas, listas de cotejo y pares", ideas: ["Rúbrica holística (el todo) frente a analítica (criterio a criterio, más detalle).", "Buena rúbrica: criterios jerarquizados, niveles graduados, indicadores, redacción positiva y diseño colaborativo.", "Lista de cotejo: sí o no, rápida y objetiva; se puede gamificar con niveles e insignias en vez de nota.", "\u0022Más feedback y menos notas\u0022 (Morales y Fernández).", "Evaluación entre pares con preguntas guía: qué está bien, qué mejorar, por qué, cómo y qué recomiendas.", "Técnicas: dos estrellas y un deseo, pregunta a tres antes que a mí, yo-tú-nosotros, clasificación de errores."] },
   5: { t: "Herramientas digitales, accesibilidad y prompts", ideas: ["Las herramientas registran respuestas, dan feedback personalizado y ofrecen analíticas en tiempo real.", "Kahoot (en directo), Plickers (sin dispositivos), Quizizz (también en papel) y Educaplay (plantillas).", "Lo que importa son las TAC y TEP: usar la tecnología para aprender y participar.", "Accesibilidad digital: estructura clara, texto alternativo, contraste, subtítulos y vocabulario adaptado.", "Buen prompt: rol, objetivo, para quién, contexto y límites.", "La IA permite adaptar retos a distintos perfiles y necesidades."] },
   6: { t: "Gamificación en el currículo", ideas: ["Gamification Model Canvas: plataformas, mecánicas, dinámicas, estética, jugadores, componentes, comportamientos...", "Empieza con objetivos claros y alcanzables y algo corto si es tu primera vez (escape room, Breakout).", "Conoce a tu alumnado, su diversidad y sus familias; los componentes por sí solos no motivan.", "Seguimiento: metas claras, medibles y escalables, feedback constante y espacio seguro para el error.", "Retracción: retroceso controlado y recuperable que fomenta la responsabilidad.", "Lo que importa de los puntos es cómo se ganan y qué evidencian; hay casos de éxito en todas las áreas."] },
   7: { t: "Analítica del aprendizaje e IA", ideas: ["Feedback de calidad: criterios compartidos, cualitativo, concreto, a tiempo y con opción de rehacer.", "Diagnóstico con sentido: V/F argumentado, Q-SORT y elige al intruso.", "Formativa: pregunta bisagra, pase de salida y parada de 3 minutos.", "Resultados finales: informes cualitativos, entrevistas, presentaciones públicas y autoinformes.", "Analíticas de Classroom y aceleradores de Teams para personalizar y atender la diversidad.", "Agente de IA: función, tarea, contexto, criterios, formato y límites. La decisión final es docente."] },
@@ -575,7 +575,7 @@ const PETS = [
   { id: "chispa", name: "Chispa", price: 640, power: "heal", desc: "Recupera 1 ❤️ cada vez que superas un reto." }
 ];
 
-// Casos prácticos (3 opciones razonadas, una es la mejor). En los mundos (NPC «Caso práctico») y en la Sala del Desafío.
+// Casos prácticos (3 opciones razonadas, una es la mejor). En los mundos (NPC \u0022Caso práctico\u0022) y en la Sala del Desafío.
 const CASOS = {
   1: [
     { q: "Vas a gamificar una unidad de Historia en 1.º de ESO con un alumno con hipoacusia leve. ¿Qué medida aplica mejor el DUA?", o: ["Todos los vídeos de la aventura llevan subtítulos y las pistas se dan también por escrito y con imágenes, para toda la clase.", "El alumno se sienta delante y el resto sigue igual.", "El alumno hace la versión en papel mientras los demás juegan."], ok: 0, fb: "Múltiples formas de representación desde el diseño, para todos. Sentarlo delante ayuda, pero no quita la barrera del audio." },
@@ -586,24 +586,24 @@ const CASOS = {
   ],
   2: [
     { q: "Un alumno con altas capacidades se aburre en tu gamificación de Lengua. ¿Qué adaptación es mejor?", o: ["Misiones de enriquecimiento con más profundidad, como crear un reto para la clase o investigar un tema de su interés.", "El doble de misiones iguales.", "Que corrija las misiones de sus compañeros todo el trimestre."], ok: 0, fb: "Profundidad y elección, no cantidad. Crear retos para otros añade reto cognitivo y social." },
-    { q: "¿Cuál es un límite de la gamificación con altas capacidades?", o: ["Si es superficial (puntos y decoración en tareas simples), puede desmotivar y generar participación condicional.", "No sirve porque estos alumnos no juegan.", "Siempre los aísla del grupo."], ok: 0, fb: "La «capa de pintura» y las recompensas externas son el gran riesgo. Bien diseñada, encaja muy bien con su perfil." },
+    { q: "¿Cuál es un límite de la gamificación con altas capacidades?", o: ["Si es superficial (puntos y decoración en tareas simples), puede desmotivar y generar participación condicional.", "No sirve porque estos alumnos no juegan.", "Siempre los aísla del grupo."], ok: 0, fb: "La \u0022capa de pintura\u0022 y las recompensas externas son el gran riesgo. Bien diseñada, encaja muy bien con su perfil." },
     { q: "¿Qué inconveniente puede tener la aceleración si no se acompaña bien?", o: ["Aislamiento de su grupo de edad y presión académica excesiva.", "Que aprendan demasiado.", "Ninguno: siempre funciona."], ok: 0, fb: "Por eso se recomienda combinarla con enriquecimiento y apoyo emocional." }
   ],
   3: [
     { q: "En una gamificación de Inglés quieres que la evaluación formativa se vea. ¿Qué haces?", o: ["Una barra de progreso que se llena con cada misión y feedback que dice qué falta para el siguiente nivel.", "Una nota numérica cada viernes sin comentarios.", "Un examen al final de la aventura."], ok: 0, fb: "La barra de progreso con feedback es un recurso clásico de evaluación formativa gamificada." },
     { q: "¿Qué convierte un portafolio en herramienta de evaluación formativa?", o: ["Recoger evidencias con reflexión y revisarlo de forma periódica con acompañamiento docente.", "Que tenga muchas plantillas bonitas.", "Entregarlo una vez al final del curso."], ok: 0, fb: "Evidencias + reflexión + revisión periódica + acompañamiento en cada fase." },
-    { q: "«Coevaluación», según el tema, es...", o: ["Docente y alumnado definen juntos los criterios de evaluación.", "Solo la evaluación que hace el docente.", "Que las familias pongan la nota."], ok: 0, fb: "Ojo con los términos del tema: la evaluación entre iguales es la de compañeros; la coevaluación es docente y alumnado juntos." },
-    { q: "Del foro: «tipos de evaluación». ¿Qué pareja está bien clasificada?", o: ["Por el momento: inicial, procesual (formativa) y final. Por el agente: autoevaluación, entre iguales, heteroevaluación y coevaluación.", "Por el momento: autoevaluación y heteroevaluación.", "Por el agente: inicial y final."], ok: 0, fb: "Momento = cuándo evalúo. Agente = quién evalúa. En el examen, nombra el tipo y di para qué lo usas en el caso." }
+    { q: "\u0022Coevaluación\u0022, según el tema, es...", o: ["Docente y alumnado definen juntos los criterios de evaluación.", "Solo la evaluación que hace el docente.", "Que las familias pongan la nota."], ok: 0, fb: "Ojo con los términos del tema: la evaluación entre iguales es la de compañeros; la coevaluación es docente y alumnado juntos." },
+    { q: "Del foro: \u0022tipos de evaluación\u0022. ¿Qué pareja está bien clasificada?", o: ["Por el momento: inicial, procesual (formativa) y final. Por el agente: autoevaluación, entre iguales, heteroevaluación y coevaluación.", "Por el momento: autoevaluación y heteroevaluación.", "Por el agente: inicial y final."], ok: 0, fb: "Momento = cuándo evalúo. Agente = quién evalúa. En el examen, nombra el tipo y di para qué lo usas en el caso." }
   ],
   4: [
     { q: "Quieres comprobar rápido si cada alumno ha cumplido los pasos de un experimento. ¿Qué instrumento usas?", o: ["Una lista de cotejo con los pasos (sí o no).", "Una rúbrica holística.", "Un portafolio de todo el curso."], ok: 0, fb: "Lista de cotejo: rápida, objetiva y perfecta para comprobar si algo se hace o no." },
     { q: "¿Cuándo es mejor compartir la rúbrica con el alumnado?", o: ["Al inicio, para que sepan qué se espera y puedan autorregularse.", "Solo al final, junto con la nota.", "Nunca, para que no copien criterios."], ok: 0, fb: "Propósito formativo: la rúbrica orienta antes, no solo califica después." },
-    { q: "En la técnica «yo-tú-nosotros», ¿qué evalúa cada estudiante?", o: ["Su aportación, la de un compañero y la del grupo.", "Solo la nota del grupo.", "Lo que ha hecho el docente."], ok: 0, fb: "Une autoevaluación, evaluación entre iguales y reflexión sobre el equipo." }
+    { q: "En la técnica \u0022yo-tú-nosotros\u0022, ¿qué evalúa cada estudiante?", o: ["Su aportación, la de un compañero y la del grupo.", "Solo la nota del grupo.", "Lo que ha hecho el docente."], ok: 0, fb: "Une autoevaluación, evaluación entre iguales y reflexión sobre el equipo." }
   ],
   5: [
     { q: "Tu aula no tiene dispositivos para el alumnado y quieres datos de cada uno en tiempo real. ¿Qué herramienta eliges?", o: ["Plickers.", "Kahoot con móviles.", "Un Genially individual."], ok: 0, fb: "Plickers: tarjetas de papel que escanea el docente con su móvil." },
     { q: "¿Qué pauta mejora más la accesibilidad de un recurso digital?", o: ["Subtítulos, texto alternativo en imágenes y buen contraste.", "Muchas animaciones.", "Fuentes decorativas muy pequeñas."], ok: 0, fb: "Accesibilidad digital: alternativas en la visualización, contraste y estructura clara." },
-    { q: "¿Qué prompt dará un resultado más útil?", o: ["«Actúa como profe de 2.º de Primaria. Crea 5 preguntas sobre los animales vertebrados para un grupo con dos alumnos con dislexia: frases cortas y con imagen.»", "«Hazme preguntas de animales.»", "«Escribe todo lo que sepas sobre animales.»"], ok: 0, fb: "Rol, objetivo, para quién, contexto y límites." },
+    { q: "¿Qué prompt dará un resultado más útil?", o: ["\u0022Actúa como profe de 2.º de Primaria. Crea 5 preguntas sobre los animales vertebrados para un grupo con dos alumnos con dislexia: frases cortas y con imagen.\u0022", "\u0022Hazme preguntas de animales.\u0022", "\u0022Escribe todo lo que sepas sobre animales.\u0022"], ok: 0, fb: "Rol, objetivo, para quién, contexto y límites." },
     { q: "Del foro: tu mapa de progresión en Genially no guarda lo que ha hecho cada estudiante al volver a abrirlo. ¿Qué haces?", o: ["Registras el progreso fuera (formulario, hoja o la plataforma de aula) y el mapa solo lo muestra.", "Le pides al alumnado que no cierre nunca la pestaña.", "Quitas el mapa de progresión porque no sirve."], ok: 0, fb: "Genially no guarda el progreso individual. La evaluación necesita un registro de evidencias aparte." }
   ],
   6: [
@@ -615,7 +615,7 @@ const CASOS = {
   7: [
     { q: "El pase de salida muestra que el 60 % confunde dos conceptos. ¿Qué decides?", o: ["Empezar la siguiente sesión con una actividad específica sobre esa confusión.", "Seguir con el temario.", "Poner un examen sorpresa."], ok: 0, fb: "Los datos solo valen si se convierten en decisiones." },
     { q: "Quieres conocer las ideas previas del grupo de forma que todos participen. ¿Qué usas?", o: ["Un Q-SORT o un verdadero/falso argumentado.", "Un examen final del tema.", "Una rúbrica de exposición."], ok: 0, fb: "Técnicas de diagnóstico con sentido: hacen pensar y abren diálogo." },
-    { q: "¿Qué debe incluir el apartado «límites» de un agente de IA de evaluación?", o: ["No inventar evidencias ni poner nota si no se pide.", "Que responda siempre en inglés.", "Que corrija sin rúbrica."], ok: 0, fb: "Función, tarea, contexto, criterios, formato y límites. Y la decisión final, docente." }
+    { q: "¿Qué debe incluir el apartado \u0022límites\u0022 de un agente de IA de evaluación?", o: ["No inventar evidencias ni poner nota si no se pide.", "Que responda siempre en inglés.", "Que corrija sin rúbrica."], ok: 0, fb: "Función, tarea, contexto, criterios, formato y límites. Y la decisión final, docente." }
   ],
   8: [
     { q: "¿Qué tenían en común los casos de éxito del tema?", o: ["La evaluación integrada en la narrativa y el feedback inmediato.", "Usaban todos la misma herramienta.", "Eran todos de universidad."], ok: 0, fb: "Narrativa, logros que desbloquean la historia y feedback inmediato." },

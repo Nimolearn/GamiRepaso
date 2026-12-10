@@ -5,7 +5,7 @@
   document.head.appendChild(css);
   const b=document.createElement('button');b.id='pbtn';b.textContent='Prompt';b.setAttribute('aria-haspopup','dialog');
   const box=document.createElement('div');box.id='pbox';box.setAttribute('role','dialog');box.setAttribute('aria-label','Prompt para crear este recurso');
-  box.innerHTML='<div class="in"><b>Prompt para crear este recurso con IA</b><span style="font-size:.85rem;color:#555">Cópialo y pégalo en Gemini (Canvas), ChatGPT o Claude. Luego publica el HTML en Google Sites con «Insertar › Insertar código».</span><pre></pre><div class="row"><button id="pclose">Cerrar</button><button id="pcopy">Copiar prompt</button></div></div>';
+  box.innerHTML='<div class="in"><b>Prompt para crear este recurso con IA</b><span style="font-size:.85rem;color:#555">Cópialo y pégalo en Gemini (Canvas), ChatGPT o Claude. Luego publica el HTML en Google Sites con "Insertar › Insertar código".</span><pre></pre><div class="row"><button id="pclose">Cerrar</button><button id="pcopy">Copiar prompt</button></div></div>';
   box.querySelector('pre').textContent=t.textContent.trim();
   document.body.append(b,box);
   b.onclick=()=>{box.classList.add('on');box.querySelector('#pcopy').focus()};

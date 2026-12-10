@@ -5,7 +5,7 @@
 TOWER.challenges = [
   { id: "9a", type: "ordena", npc: "Nimo", look: 12, pos: [10, 3],
     title: "El razonamiento ante un caso",
-    text: "DUDA DEL FORO: «¿Qué razonamiento seguimos para analizar un caso?» Ordena los pasos.",
+    text: "DUDA DEL FORO: \u0022¿Qué razonamiento seguimos para analizar un caso?\u0022 Ordena los pasos.",
     items: [
       "Leer el caso y subrayar el problema: qué falla y qué se quiere conseguir",
       "Identificar al alumnado: etapa, curso y necesidades (NEE, altas capacidades, audición...)",
@@ -19,7 +19,7 @@ TOWER.challenges = [
     fb: "Problema → alumnado → conceptos → diseño → evaluación → justificación → riesgos. Y siempre coherencia: cada decisión responde al caso." },
   { id: "9b", type: "clasifica", npc: "Bibliotecario", look: 4, pos: [4, 5],
     title: "Cada concepto, su tema",
-    text: "DUDA DEL FORO: «¿Qué es lo fundamental de cada tema?» Une cada concepto clave con su tema.",
+    text: "DUDA DEL FORO: \u0022¿Qué es lo fundamental de cada tema?\u0022 Une cada concepto clave con su tema.",
     cats: ["T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8"],
     items: [
       { t: "Principios del DUA 3.0, ACNEE y ACNEAE", c: 0 },
@@ -34,7 +34,7 @@ TOWER.challenges = [
     fb: "¡Este es tu mapa! Ante un caso, piensa qué temas responden a su problema y tira de estos conceptos." },
   { id: "9c", type: "recurso", npc: "Pergamino", look: 9, pos: [16, 5],
     title: "La chuleta de los 8 temas",
-    text: "DUDA DEL FORO: «¿Cómo aplico cada tema a un caso?» Lee esta chuleta y responde.",
+    text: "DUDA DEL FORO: \u0022¿Cómo aplico cada tema a un caso?\u0022 Lee esta chuleta y responde.",
     sheet: [
       ["T1", "Si hay diversidad o alguien queda fuera → DUA (implicación, representación, acción y expresión), roles, apoyos."],
       ["T2", "Si hay altas capacidades o alguien se aburre → enriquecimiento (profundidad, no cantidad), elección, reto real."],
@@ -45,7 +45,7 @@ TOWER.challenges = [
       ["T7", "Si hay datos o IA → bisagra, pase de salida, analíticas para decidir; agente con límites y revisión docente."],
       ["T8", "Si hay que convencer de que funciona → casos de éxito y sus claves: alumnado, objetivos, narrativa, feedback."]
     ],
-    question: "Caso: «Una alumna con altas capacidades solo participa si hay ranking y, cuando no gana, se desconecta». ¿Qué temas son los protagonistas?",
+    question: "Caso: \u0022Una alumna con altas capacidades solo participa si hay ranking y, cuando no gana, se desconecta\u0022. ¿Qué temas son los protagonistas?",
     options: [
       { t: "T5 y T7", ok: false },
       { t: "T2 (enriquecimiento y motivación intrínseca) y T3/T6 (evaluación formativa y mecánicas con sentido, más allá del ranking)", ok: true },
@@ -54,11 +54,11 @@ TOWER.challenges = [
     fb: "Altas capacidades y participación condicional (T2) + evaluación formativa y mecánicas ligadas a objetivos (T3 y T6)." },
   { id: "9d", type: "situacion", npc: "Examinadora", look: 3, pos: [4, 9],
     title: "Justificar pedagógicamente",
-    text: "DUDA DEL FORO: «¿Cómo justifico mis decisiones?» Caso: para un alumno con hipoacusia leve, decides subtitular todos los vídeos de la aventura. ¿Qué justificación es mejor?",
+    text: "DUDA DEL FORO: \u0022¿Cómo justifico mis decisiones?\u0022 Caso: para un alumno con hipoacusia leve, decides subtitular todos los vídeos de la aventura. ¿Qué justificación es mejor?",
     options: [
-      { t: "«Subtitulo los vídeos porque es lo que se suele hacer.»", ok: false, fb: "Genérico: no dice para qué ni lo relaciona con el caso." },
-      { t: "«Subtitulo todos los vídeos porque el alumno pierde parte del audio: así accede a las instrucciones de cada misión igual que el resto. Es un medio múltiple de representación del DUA (Tema 1) y una pauta de accesibilidad digital (Tema 5) que ayuda a toda la clase.»", ok: true, fb: "¡Así! Problema del caso → decisión → por qué ayuda → concepto del tema." },
-      { t: "«Subtitulo los vídeos porque me lo dice la ley.»", ok: false, fb: "No es una justificación pedagógica." }
+      { t: "\u0022Subtitulo los vídeos porque es lo que se suele hacer.\u0022", ok: false, fb: "Genérico: no dice para qué ni lo relaciona con el caso." },
+      { t: "\u0022Subtitulo todos los vídeos porque el alumno pierde parte del audio: así accede a las instrucciones de cada misión igual que el resto. Es un medio múltiple de representación del DUA (Tema 1) y una pauta de accesibilidad digital (Tema 5) que ayuda a toda la clase.\u0022", ok: true, fb: "¡Así! Problema del caso → decisión → por qué ayuda → concepto del tema." },
+      { t: "\u0022Subtitulo los vídeos porque me lo dice la ley.\u0022", ok: false, fb: "No es una justificación pedagógica." }
     ] },
   { id: "9e", type: "analiza", npc: "Corrector", look: 2, pos: [16, 9],
     title: "Detecta la incoherencia",
@@ -74,5 +74,5 @@ TOWER.challenges = [
     fb: "Un único test al final no es evaluación formativa: llega tarde y no deja ajustar. Mejor lista de cotejo por misión, portafolio o rúbrica compartida." },
   { id: "9f", type: "caso", npc: "Guardiana de la Torre", look: 11, pos: [10, 7],
     title: "Caso tipo examen",
-    text: "DUDA DEL FORO: «Practicar con casos parecidos a los del examen». Te toca un caso. Esquematiza tu respuesta y autoevalúate con los criterios." }
+    text: "DUDA DEL FORO: \u0022Practicar con casos parecidos a los del examen\u0022. Te toca un caso. Esquematiza tu respuesta y autoevalúate con los criterios." }
 ];

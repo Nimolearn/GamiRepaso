@@ -40,14 +40,14 @@ datos.forEach(fila);calc();
 document.getElementById('add').onclick=()=>{fila(['Nuevo estudiante',4,75,0]);calc()};
 </script>
 <script type="text/plain" id="prompt-texto">
-Actúa como diseñador de recursos educativos. Crea una página HTML en un solo archivo (HTML, CSS y JavaScript juntos, sin librerías externas) con un panel de seguimiento tipo semáforo llamado «Panel de la Misión 4».
+Actúa como diseñador de recursos educativos. Crea una página HTML en un solo archivo (HTML, CSS y JavaScript juntos, sin librerías externas) con un panel de seguimiento tipo semáforo llamado "Panel de la Misión 4".
 
 Tabla editable con columnas: Estudiante, Misiones entregadas (de 4), Aciertos (%), Días sin actividad, Estado y Decisión. Datos de ejemplo: Estudiante A (4, 85, 0), Estudiante B (3, 62, 2), Estudiante C (2, 40, 6). Botón para añadir estudiantes.
 
 Reglas que se recalculan al cambiar cualquier número:
-- Rojo: dos o más misiones sin entregar, menos del 50 % de aciertos o más de 5 días sin actividad → «Conversación breve y misión de rescate».
-- Amarillo: una misión sin entregar o entre 50 y 70 % → «Feedback individual con un siguiente paso».
-- Verde: el resto → «Reto legendario opcional».
+- Rojo: dos o más misiones sin entregar, menos del 50 % de aciertos o más de 5 días sin actividad → "Conversación breve y misión de rescate".
+- Amarillo: una misión sin entregar o entre 50 y 70 % → "Feedback individual con un siguiente paso".
+- Verde: el resto → "Reto legendario opcional".
 
 Muestra un resumen con cuántos hay en cada color y una leyenda con las reglas. Diseño claro, accesible (no uses solo el color: escribe también Verde, Amarillo o Rojo) y adaptado a móvil. Textos en español y sin faltas.
 </script>

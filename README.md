@@ -1,6 +1,6 @@
 # Nimolearn · Repaso final (Gamificación)
 
-Aventura RPG multijugador para el repaso final de «Gamificación y Desarrollo de Habilidades en el Estudiante: Evaluación y Retroalimentación» (UNIR).
+Aventura RPG multijugador para el repaso final de "Gamificación y Desarrollo de Habilidades en el Estudiante: Evaluación y Retroalimentación" (UNIR).
 
 - Juego: `index.html` (alumnado)
 - Panel docente: `index.html?profe`

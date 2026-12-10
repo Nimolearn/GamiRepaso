@@ -426,7 +426,7 @@ function ttsPick() { if (!window.speechSynthesis) return null; const v = speechS
   const score = x => (/natural|online|neural/i.test(x.name) ? 100 : /google/i.test(x.name) ? 60 : /premium|enhanced|mejorada|siri|monica|mónica|jorge|marisol/i.test(x.name) ? 50 : 0) + (/es-ES/i.test(x.lang) ? 20 : /es-(MX|US|419)/i.test(x.lang) ? 8 : 0) + (/elvira|alvaro|ximena|dalia/i.test(x.name) ? 5 : 0);
   return v.slice().sort((a, b) => score(b) - score(a))[0]; }
 if (window.speechSynthesis) { ttsVoice = ttsPick(); speechSynthesis.onvoiceschanged = () => { ttsVoice = ttsPick(); }; }
-function ttsClean(t) { return (t || "").replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, " ").replace(/[«»"_*▶⏭✕✔✘]/g, " ").replace(/\s+/g, " ").trim(); }
+function ttsClean(t) { return (t || "").replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, " ").replace(/[\u0022\u0022"_*▶⏭✕✔✘]/g, " ").replace(/\s+/g, " ").trim(); }
 function ttsStop() { if (window.speechSynthesis) speechSynthesis.cancel(); document.querySelectorAll(".spk.on").forEach(b => b.classList.remove("on")); }
 function ttsSay(text, btn) {
   if (!window.speechSynthesis) return toast("Tu navegador no puede leer en voz alta 😕");
@@ -468,14 +468,14 @@ function finish(ch, ok, tries, text, coins) {
   const before = crystals(me);
   me.done[ch.id] = { ok, tries, at: now() }; save();
   sendAnswer(ch, ok, tries, text && !["abierta", "caso", "recurso"].includes(ch.type) ? "Eligió: " + text : text);
-  if (first) { addCoins(coins, "por «" + ch.title + "»"); sfx.ok(); const pp = petOf(); if (pp && pp.power === "coins") addCoins(3, "que ha encontrado " + pp.name, true); if (pp && pp.power === "heal" && me.lives < maxLives()) { me.lives++; save(); toast("🔥 " + pp.name + " te cura +1 ❤️"); } }
+  if (first) { addCoins(coins, "por \u0022" + ch.title + "\u0022"); sfx.ok(); const pp = petOf(); if (pp && pp.power === "coins") addCoins(3, "que ha encontrado " + pp.name, true); if (pp && pp.power === "heal" && me.lives < maxLives()) { me.lives++; save(); toast("🔥 " + pp.name + " te cura +1 ❤️"); } }
   const after = crystals(me);
   const nw = after.find(x => !before.includes(x));
   if (nw) setTimeout(() => { sfx.crystal(); addCoins(COIN.crystal, "¡Cristal!"); toast(`💎 ¡Cristal de <b>${esc(WBYID[nw].name)}</b>!`, 4000); chatSys(`💎 ${me.name} ha conseguido el cristal de ${WBYID[nw].name}`); }, 600);
   updateHud();
 }
 function helpBtn(ch) { return `<button class="btn ghost" id="help">🙋 Pedir ayuda en el chat</button>`; }
-function bindHelp(ch) { const b = $("#help"); if (b) b.onclick = () => { sendChat(`🙋 Necesito ayuda con «${ch.title}» en ${WBYID[world].name}. ¿Alguien se viene?`); b.disabled = true; b.textContent = "Ayuda pedida ✔"; openSide("chat"); }; }
+function bindHelp(ch) { const b = $("#help"); if (b) b.onclick = () => { sendChat(`🙋 Necesito ayuda con \u0022${ch.title}\u0022 en ${WBYID[world].name}. ¿Alguien se viene?`); b.disabled = true; b.textContent = "Ayuda pedida ✔"; openSide("chat"); }; }
 
 function loseLife() { me.lives = Math.max(0, me.lives - 1); save(); updateHud(); if (me.lives === 0) toast("💔 ¡Sin vidas! Ve a la <b>Fuente</b> del Aula o ayuda a un vecino <b>?</b> para recuperarte.", 5000); }
 setInterval(() => { if (me && !IS_PROF && me.lives < maxLives()) { me.lives++; save(); updateHud(); } }, 90000);
@@ -608,8 +608,8 @@ function bossQuestions(wid) {
   const worlds = wid === 9 ? WORLDS : [WBYID[wid]];
   (wid === 9 ? Object.values(QUICK).flat() : QUICK[wid] || []).forEach(q => pool.push({ q: q.q, a: q.a, fb: q.fb }));
   worlds.forEach(w => w.challenges.forEach(ch => {
-    if (ch.type === "situacion") { const ok = ch.options.find(o => o.ok), ko = shuffle(ch.options.filter(o => !o.ok))[0]; pool.push({ q: `«${ch.title}»: ${ok.t}`, a: true, fb: ok.fb, pre: "¿Buena decisión?" }); pool.push({ q: `«${ch.title}»: ${ko.t}`, a: false, fb: ko.fb, pre: "¿Buena decisión?" }); }
-    if (ch.type === "clasifica") { shuffle(ch.items).slice(0, 2).forEach((it, k) => { const right = k % 2 === 0; const cat = right ? ch.cats[it.c] : ch.cats[(it.c + 1) % ch.cats.length]; pool.push({ q: `«${it.t}» → ${cat}`, a: right, fb: `Va en: ${ch.cats[it.c]}.`, pre: "¿Bien clasificado?" }); }); }
+    if (ch.type === "situacion") { const ok = ch.options.find(o => o.ok), ko = shuffle(ch.options.filter(o => !o.ok))[0]; pool.push({ q: `\u0022${ch.title}\u0022: ${ok.t}`, a: true, fb: ok.fb, pre: "¿Buena decisión?" }); pool.push({ q: `\u0022${ch.title}\u0022: ${ko.t}`, a: false, fb: ko.fb, pre: "¿Buena decisión?" }); }
+    if (ch.type === "clasifica") { shuffle(ch.items).slice(0, 2).forEach((it, k) => { const right = k % 2 === 0; const cat = right ? ch.cats[it.c] : ch.cats[(it.c + 1) % ch.cats.length]; pool.push({ q: `\u0022${it.t}\u0022 → ${cat}`, a: right, fb: `Va en: ${ch.cats[it.c]}.`, pre: "¿Bien clasificado?" }); }); }
     if (ch.type === "analiza" && !ch.pickRight) { const bad = ch.doc.lines[ch.wrong[0]]; pool.push({ q: bad, a: false, fb: ch.fb, pre: "¿Es correcto?" }); }
   }));
   return shuffle(pool).slice(0, wid === 9 ? 10 : 7);
@@ -682,7 +682,7 @@ function talkNext() {
 function talkEnd() { const st = talkState; if (!st) return; ttsStop(); clearInterval(st.typing); $("#talk").classList.add("hide"); talkState = null; if (st.after) st.after(); }
 function talkSkip() { const st = talkState; if (!st) return; st.i = st.pages.length - 1; talkEnd(); }
 $("#tnext").onclick = talkNext; $("#tskip").onclick = talkSkip;
-function splitPages(t) { const parts = t.split(/(?<=[.!?»])\s+/); const out = []; let cur = ""; parts.forEach(p => { if ((cur + " " + p).length > 170 && cur) { out.push(cur); cur = p; } else cur = cur ? cur + " " + p : p; }); if (cur) out.push(cur); return out; }
+function splitPages(t) { const parts = t.split(/(?<=[.!?\u0022])\s+/); const out = []; let cur = ""; parts.forEach(p => { if ((cur + " " + p).length > 170 && cur) { out.push(cur); cur = p; } else cur = cur ? cur + " " + p : p; }); if (cur) out.push(cur); return out; }
 
 // ---------- Mapa para el alumnado ----------
 function openMap() {
@@ -864,7 +864,7 @@ function petOf() { return me && me.pet ? PETS.find(p => p.id === me.pet) : null;
 function petBar(ch) {
   const p = petOf(); if (!p) return "";
   const w = world, links = [`<a href="${CAMPUS.temas}" target="_blank" rel="noopener">📚 Temas en el campus</a>`, CAMPUS.videos[w] ? `<a href="${CAMPUS.videos[w]}" target="_blank" rel="noopener">🎬 Vídeo del tema ${w}</a>` : "", `<a href="${CAMPUS.docs}" target="_blank" rel="noopener">📁 Documentación</a>`].filter(Boolean).join("");
-  if (p.power === "links") return `<div class="petbar"><canvas class="petc" data-pet="${p.id}" width="32" height="32"></canvas><span><b>${esc(p.name)}:</b> «¡Ulú! Repasa aquí antes de responder»</span><div class="links">${links}</div></div>`;
+  if (p.power === "links") return `<div class="petbar"><canvas class="petc" data-pet="${p.id}" width="32" height="32"></canvas><span><b>${esc(p.name)}:</b> \u0022¡Ulú! Repasa aquí antes de responder\u0022</span><div class="links">${links}</div></div>`;
   if (p.power === "coins" || p.power === "heal") return `<div class="petbar"><canvas class="petc" data-pet="${p.id}" width="32" height="32"></canvas><span><b>${esc(p.name)}</b> te acompaña: ${esc(p.desc)}</span></div>`;
   return `<div class="petbar"><canvas class="petc" data-pet="${p.id}" width="32" height="32"></canvas><span><b>${esc(p.name)}</b> quiere ayudarte.</span><button class="btn sm" id="petgo">🐾 Ayuda de ${esc(p.name)}</button></div>`;
 }
@@ -877,7 +877,7 @@ function bindPet(ch) {
     else if (p.power === "veiled") {
       const good = [...mbody.querySelectorAll(".opt")].find(x => ch.options && ch.options[+x.dataset.i] && ch.options[+x.dataset.i].ok) || [...mbody.querySelectorAll(".line")].find(x => ch.wrong && ch.wrong.includes(+x.dataset.i));
       if (good) { good.classList.add("peek"); z.innerHTML = `<div class="fb info">💧 ${esc(p.name)} mira de reojo una opción... y sonríe.</div>`; }
-      else { const r = [...mbody.querySelectorAll(".crow:not(.rok)")][0]; if (r && ch.items) { const it = ch.items[+r.dataset.i]; r.querySelectorAll(".chip")[it.c].classList.add("peek"); z.innerHTML = `<div class="fb info">💧 ${esc(p.name)} señala tímidamente una casilla...</div>`; } else if (ch.items && mbody.querySelector(".orow")) { z.innerHTML = `<div class="fb info">💧 ${esc(p.name)} susurra: «el primer paso es: ${esc(ch.items[0])}»</div>`; } else z.innerHTML = `<div class="fb info">💧 ${esc(p.name)} susurra: «${esc((ch.modelo || "").slice(0, 90))}...»</div>`; }
+      else { const r = [...mbody.querySelectorAll(".crow:not(.rok)")][0]; if (r && ch.items) { const it = ch.items[+r.dataset.i]; r.querySelectorAll(".chip")[it.c].classList.add("peek"); z.innerHTML = `<div class="fb info">💧 ${esc(p.name)} señala tímidamente una casilla...</div>`; } else if (ch.items && mbody.querySelector(".orow")) { z.innerHTML = `<div class="fb info">💧 ${esc(p.name)} susurra: \u0022el primer paso es: ${esc(ch.items[0])}\u0022</div>`; } else z.innerHTML = `<div class="fb info">💧 ${esc(p.name)} susurra: \u0022${esc((ch.modelo || "").slice(0, 90))}...\u0022</div>`; }
     }
     else if (p.power === "remove") { const wr = [...mbody.querySelectorAll(".opt:not(:disabled)")].filter(x => ch.options && !ch.options[+x.dataset.i].ok); const wl = [...mbody.querySelectorAll(".line:not(:disabled)")].filter(x => ch.wrong && !ch.wrong.includes(+x.dataset.i)); const t = (wr.length ? wr : wl)[0]; if (t) { t.disabled = true; t.style.opacity = .3; t.style.textDecoration = "line-through"; z.innerHTML = `<div class="fb info">🤖 ${esc(p.name)} ha tachado una opción.</div>`; } else z.innerHTML = `<div class="fb info">🤖 Bip bip... aquí no puedo tachar nada.</div>`; }
   };
@@ -905,7 +905,7 @@ function openShop(tab) {
   mbody.querySelectorAll("[data-pb]").forEach(b => b.onclick = () => { const p = PETS.find(x => x.id === b.dataset.pb); if (me.coins < p.price) return; me.coins -= p.price; me.pets = (me.pets || []).concat(p.id); me.pet = p.id; save(); sfx.crystal(); toast(`🐾 ¡${esc(p.name)} se une a tu aventura!`); chatSys(`🐾 ${me.name} ha adoptado a ${p.name}`); sendPresence(true); openShop(); });
   mbody.querySelectorAll("[data-pe]").forEach(b => b.onclick = () => { me.pet = b.dataset.pe; save(); sendPresence(true); openShop(); });
   mbody.querySelectorAll("[data-unpet]").forEach(b => b.onclick = () => { me.pet = null; save(); sendPresence(true); openShop(); });
-  mbody.querySelectorAll("[data-buy]").forEach(b => b.onclick = () => { const s = SKINS.find(x => x.id === b.dataset.buy); if (me.coins < s.price) return; me.coins -= s.price; me.owned.push(s.id); me.skin = s.id; me.lives = Math.min(me.lives, maxLives()); save(); if (SKIN_ABIL[s.id]) setTimeout(() => toast("✨ Poder del traje: " + esc(skinPerk(s.id)), 3500), 400); sfx.crystal(); toast(`¡Nuevo atuendo: <b>${esc(s.name)}</b>!`); chatSys(`👕 ${me.name} estrena el atuendo «${s.name}»`); sendPresence(true); openShop(); });
+  mbody.querySelectorAll("[data-buy]").forEach(b => b.onclick = () => { const s = SKINS.find(x => x.id === b.dataset.buy); if (me.coins < s.price) return; me.coins -= s.price; me.owned.push(s.id); me.skin = s.id; me.lives = Math.min(me.lives, maxLives()); save(); if (SKIN_ABIL[s.id]) setTimeout(() => toast("✨ Poder del traje: " + esc(skinPerk(s.id)), 3500), 400); sfx.crystal(); toast(`¡Nuevo atuendo: <b>${esc(s.name)}</b>!`); chatSys(`👕 ${me.name} estrena el atuendo \u0022${s.name}\u0022`); sendPresence(true); openShop(); });
   mbody.querySelectorAll("[data-eq]").forEach(b => b.onclick = () => { me.skin = b.dataset.eq; me.lives = Math.min(me.lives, maxLives()); save(); if (SKIN_ABIL[me.skin]) toast("✨ Poder del traje: " + esc(skinPerk(me.skin))); sendPresence(true); openShop(); });
   mbody.querySelectorAll("[data-tone]").forEach(b => b.onclick = () => { me.tone = +b.dataset.tone; save(); sendPresence(true); openShop(); });
   mbody.querySelectorAll("[data-hair]").forEach(b => b.onclick = () => { me.hair = +b.dataset.hair; save(); sendPresence(true); openShop(); });
@@ -1434,19 +1434,19 @@ function duelEnd(iWin) {
 // Misiones divergentes (ampliación, más monedas)
 const MISIONES = {
   1: "Inventa un reto gamificado en el que TODA la clase pueda participar sin adaptaciones posteriores. ¿Qué opciones de presentación y de respuesta ofreces desde el inicio?",
-  2: "Diseña una misión «legendaria» para una alumna con altas capacidades que no sea hacer más de lo mismo. ¿Qué reto, qué elección y cómo la evalúas?",
+  2: "Diseña una misión \u0022legendaria\u0022 para una alumna con altas capacidades que no sea hacer más de lo mismo. ¿Qué reto, qué elección y cómo la evalúas?",
   3: "Imagina un portafolio digital gamificado que el alumnado quiera abrir cada semana. ¿Qué evidencias guarda, qué reflexión pide y qué lo hace divertido?",
-  4: "Inventa una técnica nueva de feedback entre iguales (como «dos estrellas y un deseo») con nombre, reglas y un ejemplo.",
+  4: "Inventa una técnica nueva de feedback entre iguales (como \u0022dos estrellas y un deseo\u0022) con nombre, reglas y un ejemplo.",
   5: "Escribe un prompt que convierta un examen aburrido en un reto accesible para un grupo con un alumno ciego. Incluye rol, objetivo, contexto y límites.",
   6: "Inventa una mecánica de retracción que nadie sienta como castigo. ¿Qué se pierde, cómo se recupera y qué aprende el alumnado?",
   7: "Imagina que una IA y tú corregís la misma misión y no coincidís. ¿Cómo decides, qué le cambias al agente y qué le dices al alumno?",
-  8: "Crea en cinco líneas el «caso de éxito» de tu futura gamificación: etapa, narrativa, cómo se evalúa y qué resultado esperas.",
+  8: "Crea en cinco líneas el \u0022caso de éxito\u0022 de tu futura gamificación: etapa, narrativa, cómo se evalúa y qué resultado esperas.",
   9: "Escribe la duda del examen que más miedo te da y respóndetela como si fueras el profe."
 };
 const MIS_COINS = 30;
 function openMision(wid) {
   const done = (me.mis || {})[wid], txt = MISIONES[wid];
-  openModal(`<div class="chead"><span class="tag">Misión divergente · Ampliación</span><h2>⭐ ${esc(WBYID[wid].name)}</h2><div class="who">No hay una única respuesta buena: sé original</div></div><p class="ctext">${esc(txt)}</p>${done ? `<div class="fb ok">✔ Ya la completaste. Tu respuesta: «${esc(done)}»</div>` : `<textarea id="mans" rows="5" placeholder="Escribe tu propuesta (mínimo 60 caracteres)"></textarea><div id="fbz"></div><button class="btn" id="msend">Enviar ⭐ (+${MIS_COINS} 🪙)</button>`}`);
+  openModal(`<div class="chead"><span class="tag">Misión divergente · Ampliación</span><h2>⭐ ${esc(WBYID[wid].name)}</h2><div class="who">No hay una única respuesta buena: sé original</div></div><p class="ctext">${esc(txt)}</p>${done ? `<div class="fb ok">✔ Ya la completaste. Tu respuesta: \u0022${esc(done)}\u0022</div>` : `<textarea id="mans" rows="5" placeholder="Escribe tu propuesta (mínimo 60 caracteres)"></textarea><div id="fbz"></div><button class="btn" id="msend">Enviar ⭐ (+${MIS_COINS} 🪙)</button>`}`);
   const b = $("#msend"); if (!b) return;
   b.onclick = () => { const v = $("#mans").value.trim(); if (v.length < 60) { $("#fbz").innerHTML = `<div class="fb ko">Desarróllalo un poco más (llevas ${v.length} de 60 caracteres).</div>`; return; }
     me.mis = me.mis || {}; me.mis[wid] = v.slice(0, 600); save(); addCoins(MIS_COINS, "por la misión divergente"); sendAnswer({ id: "mis" + wid, title: "Misión divergente: " + WBYID[wid].name, type: "abierta" }, true, 1, v);
@@ -1598,7 +1598,7 @@ function dzPool() {
   Object.values(QUICK).flat().forEach(q => pool.push({ q: q.q, A: "✔ Verdadero", B: "✘ Falso", ok: q.a ? "A" : "B", fb: q.fb, vf: true }));
   [...WORLDS, TOWER].forEach(w => w.challenges.forEach(ch => {
     if (ch.type === "situacion" && ch.options) { const ok = ch.options.find(o => o.ok); ch.options.filter(o => !o.ok).forEach(ko => { const L = Math.random() < .5; pool.push({ q: `${ch.title}: ${ch.text}`, A: L ? ok.t : ko.t, B: L ? ko.t : ok.t, ok: L ? "A" : "B", fb: ok.fb || ch.fb }); }); }
-    if (ch.type === "clasifica") ch.items.forEach(it => { const nm = x => /^T\d$/.test(x) ? "Tema " + x.slice(1) : x; const bad = ch.cats[(it.c + 1 + Math.floor(Math.random() * (ch.cats.length - 1))) % ch.cats.length]; const L = Math.random() < .5; pool.push({ q: `¿Dónde va? «${it.t}»`, A: nm(L ? ch.cats[it.c] : bad), B: nm(L ? bad : ch.cats[it.c]), ok: L ? "A" : "B", fb: `Va en: ${nm(ch.cats[it.c])}.` }); });
+    if (ch.type === "clasifica") ch.items.forEach(it => { const nm = x => /^T\d$/.test(x) ? "Tema " + x.slice(1) : x; const bad = ch.cats[(it.c + 1 + Math.floor(Math.random() * (ch.cats.length - 1))) % ch.cats.length]; const L = Math.random() < .5; pool.push({ q: `¿Dónde va? \u0022${it.t}\u0022`, A: nm(L ? ch.cats[it.c] : bad), B: nm(L ? bad : ch.cats[it.c]), ok: L ? "A" : "B", fb: `Va en: ${nm(ch.cats[it.c])}.` }); });
     if (ch.type === "analiza" && !ch.pickRight && ch.doc) { const bad = ch.doc.lines[ch.wrong[0]]; ch.doc.lines.forEach((ln, i) => { if (ch.wrong.includes(i)) return; const L = Math.random() < .5; pool.push({ q: "¿Cuál de estas dos afirmaciones es INCORRECTA?", A: L ? bad : ln, B: L ? ln : bad, ok: L ? "A" : "B", fb: ch.fb }); }); }
   }));
   return shuffle(pool);
@@ -1822,7 +1822,7 @@ function openProfile() {
   <label class="lab">Pelo</label><div id="pfhair" class="sws">${HAIRS.map((c, i) => `<button type="button" class="sw ${i === st.hair ? "on" : ""}" style="background:${c}" data-i="${i}"></button>`).join("")}</div></div>
   <div class="lcol prev"><canvas id="pfprev" width="120" height="120"></canvas><small>El atuendo se cambia en la 👕 Tienda.</small></div></div>
   <div class="pb2"><button class="btn" id="pfsave">💾 Guardar cambios</button></div>
-  <hr><h3>📲 Seguir en otro ordenador</h3><p class="mini">Tu partida se guarda sola en este navegador. Para seguir en otro sitio, copia este código y, al entrar allí, pulsa «¿Tienes código de partida?».</p>
+  <hr><h3>📲 Seguir en otro ordenador</h3><p class="mini">Tu partida se guarda sola en este navegador. Para seguir en otro sitio, copia este código y, al entrar allí, pulsa \u0022¿Tienes código de partida?\u0022.</p>
   <div class="pf"><input id="pfcode" readonly value="${code}"><button class="btn sm" id="pfcopy">📋 Copiar código</button></div>
   <hr><h3>🆕 Nueva partida</h3><p class="mini">Empieza de cero: se borran tus monedas, retos, mascotas y atuendos.</p><button class="btn sm ghost" id="pfnew">🆕 Empezar una partida nueva</button>`, "wide");
   const pk = $("#pfprev").getContext("2d"); pk.imageSmoothingEnabled = false;

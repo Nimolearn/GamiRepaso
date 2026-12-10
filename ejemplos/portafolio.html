@@ -42,7 +42,7 @@
 <label>¿Qué haría distinto?<textarea id="q3">Pondría un ejemplo de nuestro parque.</textarea></label>
 <button class="btn" id="sello">Pedir el sello de esta misión</button>
 <p id="selloMsg" aria-live="polite"></p>
-<div class="ok"><b>💬 Comentario del docente (semana 4):</b> «Muy buena reflexión. Siguiente paso: añade un dibujo de la cadena con el ejemplo del parque.»</div>
+<div class="ok"><b>💬 Comentario del docente (semana 4):</b> "Muy buena reflexión. Siguiente paso: añade un dibujo de la cadena con el ejemplo del parque."</div>
 </section>
 
 <section id="rubrica" class="panel card">
@@ -56,7 +56,7 @@
 <h2>Cómo se evalúa</h2>
 <div class="grid">
 <div class="ok"><b>Autoevaluación</b><br>Al cerrar cada misión, con la rúbrica. Sirve para que el alumnado se autorregule.</div>
-<div class="ok"><b>Entre iguales</b><br>A mitad de la aventura, con «Dos estrellas y un deseo». No cuenta para la nota.</div>
+<div class="ok"><b>Entre iguales</b><br>A mitad de la aventura, con "Dos estrellas y un deseo". No cuenta para la nota.</div>
 <div class="ok"><b>Revisión del docente</b><br>Cada dos semanas: un comentario con un siguiente paso concreto. El estudiante mejora la entrada.</div>
 <div class="note"><b>Nota final</b><br>Sale de la rúbrica del portafolio, no de los puntos del juego.</div>
 </div>
@@ -103,19 +103,19 @@ rub.querySelectorAll('td.sel').forEach(td=>{const f=()=>{const i=+td.dataset.i;e
  const r=document.getElementById('rubRes');
  if(elec.includes(0)){r.textContent='Elige un nivel en cada criterio.';return}
  const tot=elec.reduce((a,b)=>a+b,0),nota=(tot/16*10).toFixed(1),min=elec.indexOf(Math.min(...elec));
- const paso=elec[min]<4?`en «${crit[min][0]}», llega a: ${crit[min][elec[min]+1].toLowerCase()}.`:'¡Nivel Leyenda en todo! Ayuda a un compañero con su portafolio.';
+ const paso=elec[min]<4?`en "${crit[min][0]}", llega a: ${crit[min][elec[min]+1].toLowerCase()}.`:'¡Nivel Leyenda en todo! Ayuda a un compañero con su portafolio.';
  r.innerHTML=`<b>Puntuación:</b> ${tot} de 16 · <b>Nota:</b> ${nota} · <b>Siguiente paso:</b> ${paso}`};
  td.onclick=f;td.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});
 </script>
 <script type="text/plain" id="prompt-texto">
-Actúa como diseñador de recursos educativos. Crea una página HTML en un solo archivo (HTML, CSS y JavaScript juntos, sin librerías externas) con un portafolio gamificado interactivo llamado «Diario del explorador» para alumnado de Primaria.
+Actúa como diseñador de recursos educativos. Crea una página HTML en un solo archivo (HTML, CSS y JavaScript juntos, sin librerías externas) con un portafolio gamificado interactivo llamado "Diario del explorador" para alumnado de Primaria.
 
 Incluye 5 pestañas:
-1. Portada: nombre del avatar editable, barra de progreso de 5 misiones, sellos (🏅) y la regla «El sello se gana al reflexionar, no al subir el archivo». Casillas para marcar cada misión hecha.
+1. Portada: nombre del avatar editable, barra de progreso de 5 misiones, sellos (🏅) y la regla "El sello se gana al reflexionar, no al subir el archivo". Casillas para marcar cada misión hecha.
 2. Qué entregar: tabla con las 5 misiones y su evidencia (ficha de observación con foto, esquema de una cadena alimentaria, foto del mural, infografía o audio de 1 minuto, mejor evidencia justificada).
-3. Página de misión: evidencia y tres preguntas de reflexión (¿Qué he aprendido? ¿Qué me ha costado y cómo lo he resuelto? ¿Qué haría distinto?) con cuadros de texto, un botón «Pedir el sello» que solo lo concede si las tres respuestas tienen al menos una frase, y un comentario del docente con un siguiente paso.
+3. Página de misión: evidencia y tres preguntas de reflexión (¿Qué he aprendido? ¿Qué me ha costado y cómo lo he resuelto? ¿Qué haría distinto?) con cuadros de texto, un botón "Pedir el sello" que solo lo concede si las tres respuestas tienen al menos una frase, y un comentario del docente con un siguiente paso.
 4. Rúbrica: 4 criterios (evidencias, reflexión, uso del feedback, mejor evidencia) y 4 niveles (Aprendiz, Explorador, Guardián, Leyenda). Al hacer clic en un nivel por criterio, calcula la puntuación sobre 16, la nota sobre 10 y el siguiente paso del criterio más bajo.
-5. Cómo se evalúa: autoevaluación al cerrar cada misión, evaluación entre iguales con «Dos estrellas y un deseo» (sin nota), revisión docente cada dos semanas y nota final con la rúbrica, no con los puntos del juego.
+5. Cómo se evalúa: autoevaluación al cerrar cada misión, evaluación entre iguales con "Dos estrellas y un deseo" (sin nota), revisión docente cada dos semanas y nota final con la rúbrica, no con los puntos del juego.
 
 Guarda el progreso en el navegador (localStorage). Diseño claro, accesible (contraste alto, se puede usar con teclado) y adaptado a móvil. Textos en español y sin faltas.
 </script>
