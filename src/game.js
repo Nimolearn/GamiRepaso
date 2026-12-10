@@ -10,7 +10,7 @@ const BUILD = "NLB__BUILDID__";
 setInterval(async () => { if (location.protocol !== "https:") return; try { const t = await fetch(location.pathname + "?nocache=" + Date.now(), { cache: "no-store" }).then(r => r.text()); const m = t.match(/NLB(\d{9,})/); if (m && "NLB" + m[1] !== BUILD && !document.querySelector("#upd")) { document.body.insertAdjacentHTML("beforeend", `<div id="upd" style="position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:70;background:#ffd84a;border:3px solid #22202b;padding:8px 12px;font-family:monospace;box-shadow:4px 4px 0 #22202b">✨ Hay una versión nueva del juego <button class="btn sm" onclick="location.reload()">Actualizar</button></div>`); } } catch (e) {} }, 60000);
 const PROF_PIN = "GAMI";
 const ACCESS_KEY = "UNIRRepasoGAMI";
-let SHEET_URL = Q.get("hoja") || localStorage.getItem("nimogami_sheet") || window.NIMO_SHEET || "";
+let SHEET_URL = Q.get("hoja") || localStorage.getItem("nimogami_sheet") || window.NIMO_SHEET || "https://script.google.com/macros/s/AKfycbyzpqA8GpsrS0NaHobprqrPALhOL0Xth3JO42MkhT4BZc_P69dQmDobkgTxniWD8FP0/exec";
 const wallLive = [];
 const GROUPS = (Q.get("grupos") || "1,3,4,5").split(",").map(s => s.trim()).filter(Boolean);
 const BROKERS = ["wss://broker.hivemq.com:8884/mqtt", "wss://broker.emqx.io:8084/mqtt"];
