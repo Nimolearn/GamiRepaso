@@ -52,12 +52,12 @@ function crystals(p) { return ALL.filter(w => p.boss && p.boss[w.id]).map(w => w
 const ABIL = [
   { w: 1, id: "joker", ic: "🃏", name: "Comodín", desc: "3 usos por mundo: elimina opciones incorrectas o coloca 2 elementos bien." },
   { w: 2, id: "tp", ic: "🌀", name: "Teletransporte", desc: "Viaja al lado de un compañero (si ese mundo ya lo tienes desbloqueado)." },
-  { w: 3, id: "hint", ic: "🔍", name: "Lupa de criterios", desc: "Muestra una pista antes de responder." },
+  { w: 3, id: "hint", ic: "🔍", name: "Lupa del portafolio", desc: "Muestra una pista antes de responder." },
   { w: 4, id: "heart", ic: "❤️", name: "Corazón extra", desc: "Pasas a tener 4 vidas." },
-  { w: 5, id: "boots", ic: "👟", name: "Botas de eco", desc: "Te mueves más rápido." },
+  { w: 5, id: "boots", ic: "👟", name: "Botas digitales", desc: "Te mueves más rápido." },
   { w: 6, id: "magnet", ic: "🧲", name: "Imán de monedas", desc: "+50 % de monedas en los retos." },
   { w: 7, id: "shield", ic: "🛡️", name: "Escudo de datos", desc: "El primer fallo contra cada guardián no quita vida." },
-  { w: 8, id: "skip", ic: "⏭️", name: "Pase de plan", desc: "1 vez por mundo: salta un reto (cuenta como hecho, sin monedas)." },
+  { w: 8, id: "skip", ic: "⏭️", name: "Pase del caso", desc: "1 vez por mundo: salta un reto (cuenta como hecho, sin monedas)." },
   { w: 9, id: "aura", ic: "✨", name: "Aura de leyenda", desc: "Brillas en dorado. ¡Has dominado la evaluación gamificada!" }
 ];
 const SKIN_ABIL = { exploradora: ["boots"], maga: ["hint"], caballero: ["shield"], pirata: ["magnet"], astro: ["tp"], ninja: ["joker"], robot: ["skip"], zorro: ["heart"], leyenda: ["heart", "magnet", "aura"] };
@@ -691,7 +691,7 @@ function openMap() {
     return `<div class="mc ${id === world ? "here" : ""} ${unl ? "" : "lock"}" style="--g:${THEMES[w ? w.theme : "hub"].g1}"><div class="mt">${id ? id + ". " : "🏫 "}${esc(w ? w.name : "Aula Nimo")} ${cr ? "💎" : unl ? "" : "🔒"}</div>${id ? `<small>${inWorld(me, id)}/${w.challenges.length} retos</small>` : ""}
     <div class="mp">${id === world ? `<span class="you">⭐ ${esc(me.name)}</span>` : ""}${here.map(o => `<span>${esc(o.name)}${has("tp") && unl && id !== world ? ` <button class="btn sm" data-tp="${esc(o.id)}">🌀</button>` : ""}</span>`).join("")}</div></div>`; };
   openModal(`<div class="chead"><span class="tag">Mapa del mundo</span><h2>🗺️ ¿Dónde está todo el mundo?</h2></div>
-  <p class="mini">${has("tp") ? "🌀 Pulsa para teletransportarte junto a un compañero (solo a mundos que ya tengas desbloqueados)." : "🔒 Derrota al guardián del mundo 2 (Aldea Auténtica) para conseguir el 🌀 Teletransporte."}</p>
+  <p class="mini">${has("tp") ? "🌀 Pulsa para teletransportarte junto a un compañero (solo a mundos que ya tengas desbloqueados)." : `🔒 Derrota al guardián del mundo 2 (${esc(WBYID[2].name)}) para conseguir el 🌀 Teletransporte.`}</p>
   <div class="mapg">${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(cell).join("")}</div>`, "wide");
   mbody.querySelectorAll("[data-tp]").forEach(b => b.onclick = () => teleportTo(b.dataset.tp));
 }
