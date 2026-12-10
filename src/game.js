@@ -567,7 +567,7 @@ function openChallenge(ch) {
     };
   } else if (ch.type === "caso") {
     const ci = Math.floor(Math.random() * EXAM_CASES.length);
-    openModal(head(ch) + reHint + `<div class="doc"><div class="doct">📝 Situación práctica (tipo examen)</div><p class="case">${esc(EXAM_CASES[ci])}</p></div>
+    openModal(head(ch) + reHint + `<div class="doc"><div class="doct">📝 Caso práctico (tipo examen)</div><p class="case">${esc(EXAM_CASES[ci])}</p></div>
     <p class="mini">Esquema rápido (frases cortas). Aquí practicas la estructura, no el examen.</p>
     <label class="lab">${esc(EXAM.a)}</label><textarea id="ca" rows="5"></textarea>
     <label class="lab">${esc(EXAM.b)}</label><textarea id="cb" rows="5"></textarea>
